@@ -1,0 +1,31 @@
+==============================================================================
+Tests                                                                         
+==============================================================================
+Tests.testDemo2 :: To validate the login form by passing the data through a...
+==============================================================================
+Verify Unsuccessful Login                                               
+  Traceback (most recent call last):
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo2.robot:15
+    T:  Verify Unsuccessful Login    
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo2.robot:18
+      Wait for the element to display    ${Error_Message}
+      |  ${Error_Message} = css:.alert_danger (str)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo2.robot:43
+      Wait Until Element Is Visible    ${element}
+      |  ${element} = css:.alert_danger (str)
+______________________________________________________________________________
+| FAIL |
+Element 'css:.alert_danger' not visible after 5 seconds.
+------------------------------------------------------------------------------
+Verify Successful Login                                               | PASS |
+------------------------------------------------------------------------------
+Tests.testDemo2 :: To validate the login form by passing the data ... | FAIL |
+2 tests, 1 passed, 1 failed
+==============================================================================
+Tests                                                                 | FAIL |
+2 tests, 1 passed, 1 failed
+==============================================================================
+Output:  /Users/harsha/PycharmProjects/RobotFramework/tests/pabot_results/7/output.xml

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.9.2 on darwin)" generated="2024-12-01T19:30:49.193391" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/harsha/PycharmProjects/RobotFramework/tests">
+<suite id="s1-s1" name="testDemo8" source="/Users/harsha/PycharmProjects/RobotFramework/tests/testDemo8.robot">
+<test id="s1-s1-t1" name="Invalid password" line="23">
+<kw name="Open browser and URL" owner="resource" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:49.342459" level="INFO">Cannot capture screenshot because no browser is open.</msg>
+<msg time="2024-12-01T19:30:49.342524" level="FAIL">'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</msg>
+<arg>${URL}</arg>
+<arg>${Browser_Name}</arg>
+<arg>executable_path=Drivers/${Browser_Name}</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="FAIL" start="2024-12-01T19:30:49.342249" elapsed="0.002513">'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</status>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="NOT RUN" start="2024-12-01T19:30:49.344982" elapsed="0.000037"/>
+</kw>
+<arg>Firefox</arg>
+<status status="FAIL" start="2024-12-01T19:30:49.341626" elapsed="0.003466">'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</status>
+</kw>
+<status status="FAIL" start="2024-12-01T19:30:49.341054" elapsed="0.004137">Setup failed:
+'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</status>
+</test>
+<test id="s1-s1-t2" name="Invalid username" line="24">
+<kw name="Open browser and URL" owner="resource" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:49.348682" level="INFO">Cannot capture screenshot because no browser is open.</msg>
+<msg time="2024-12-01T19:30:49.348827" level="FAIL">'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</msg>
+<arg>${URL}</arg>
+<arg>${Browser_Name}</arg>
+<arg>executable_path=Drivers/${Browser_Name}</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="FAIL" start="2024-12-01T19:30:49.347809" elapsed="0.001113">'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</status>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="NOT RUN" start="2024-12-01T19:30:49.349089" elapsed="0.000030"/>
+</kw>
+<arg>Firefox</arg>
+<status status="FAIL" start="2024-12-01T19:30:49.347583" elapsed="0.001599">'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</status>
+</kw>
+<status status="FAIL" start="2024-12-01T19:30:49.347144" elapsed="0.002125">Setup failed:
+'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</status>
+</test>
+<test id="s1-s1-t3" name="Special characters" line="25">
+<kw name="Open browser and URL" owner="resource" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:49.352011" level="INFO">Cannot capture screenshot because no browser is open.</msg>
+<msg time="2024-12-01T19:30:49.352068" level="FAIL">'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</msg>
+<arg>${URL}</arg>
+<arg>${Browser_Name}</arg>
+<arg>executable_path=Drivers/${Browser_Name}</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="FAIL" start="2024-12-01T19:30:49.351615" elapsed="0.000785">'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</status>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="NOT RUN" start="2024-12-01T19:30:49.352634" elapsed="0.000035"/>
+</kw>
+<arg>Firefox</arg>
+<status status="FAIL" start="2024-12-01T19:30:49.351362" elapsed="0.001370">'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</status>
+</kw>
+<status status="FAIL" start="2024-12-01T19:30:49.350959" elapsed="0.001876">Setup failed:
+'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.</status>
+</test>
+<doc>Parameterizing the data to perform multiple tests</doc>
+<status status="FAIL" start="2024-12-01T19:30:49.215836" elapsed="0.137246"/>
+</suite>
+<status status="FAIL" start="2024-12-01T19:30:49.202265" elapsed="0.154327"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="3" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="0" fail="3" skip="0" id="s1" name="Tests">Tests</stat>
+<stat pass="0" fail="3" skip="0" id="s1-s1" name="testDemo8">Tests.testDemo8</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

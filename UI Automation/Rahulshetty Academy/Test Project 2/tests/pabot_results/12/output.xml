@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.9.2 on darwin)" generated="2024-12-01T19:30:49.193392" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/harsha/PycharmProjects/RobotFramework/tests">
+<suite id="s1-s1" name="testDemo7" source="/Users/harsha/PycharmProjects/RobotFramework/tests/testDemo7.robot">
+<test id="s1-s1-t1" name="Validate child window functionality" line="16">
+<kw name="Open rahulshettyacademy page with chrome">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:49.349392" level="INFO">Opening browser 'chrome' to base url 'https://rahulshettyacademy.com/loginpagePractise/'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>${Chrome_Driver_Path}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2024-12-01T19:30:49.349158" elapsed="2.456305"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2024-12-01T19:30:51.823141" elapsed="0.407844"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:49.347739" elapsed="2.887728"/>
+</kw>
+<kw name="Select the child window link">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:52.249552" level="INFO">Clicking element 'css:.blinkingText'.</msg>
+<arg>css:.blinkingText</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:52.245056" elapsed="0.090203"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-12-01T19:30:56.346639" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-12-01T19:30:52.335930" elapsed="4.015351"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:52.242552" elapsed="4.110667"/>
+</kw>
+<kw name="Verify user is Switched to child window">
+<kw name="Switch Window" owner="SeleniumLibrary">
+<arg>NEW</arg>
+<doc>Switches to browser window matching ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:56.355393" elapsed="0.017486"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-12-01T19:31:00.375969" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-12-01T19:30:56.373136" elapsed="4.003377"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:31:00.378562" level="INFO">Verifying element 'xpath:(//div[@class='inner-box'])/h1' contains exact text 'DOCUMENTS REQUEST'.</msg>
+<arg>xpath:(//div[@class='inner-box'])/h1</arg>
+<arg>DOCUMENTS REQUEST</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.377411" elapsed="0.034011"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:56.354625" elapsed="4.056957"/>
+</kw>
+<kw name="Extract the Email from child window">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:31:00.423716" level="INFO">${Text} = Please email us at mentor@rahulshettyacademy.com with below template to receive response</msg>
+<var>${Text}</var>
+<arg>css:.red</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.412190" elapsed="0.011567"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-12-01T19:31:00.424142" level="INFO">Please email us at mentor@rahulshettyacademy.com with below template to receive response</msg>
+<arg>${Text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.423935" elapsed="0.000263"/>
+</kw>
+<kw name="Split String" owner="String">
+<msg time="2024-12-01T19:31:00.424650" level="INFO">@{words} = [ Please email us  |  mentor@rahulshettyacademy.com with below templ | e to receive response ]</msg>
+<var>@{words}</var>
+<arg>${Text}</arg>
+<arg>at</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.424314" elapsed="0.000365"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-12-01T19:31:00.424923" level="INFO">['Please email us ', ' mentor@rahulshettyacademy.com with below templ', 'e to receive response']</msg>
+<arg>${words}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.424795" elapsed="0.000166"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<msg time="2024-12-01T19:31:00.425233" level="INFO">${text_split} =  mentor@rahulshettyacademy.com with below templ</msg>
+<var>${text_split}</var>
+<arg>${words}</arg>
+<arg>1</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.425067" elapsed="0.000190"/>
+</kw>
+<kw name="Split String" owner="String">
+<msg time="2024-12-01T19:31:00.425871" level="INFO">@{words_2} = [ mentor@rahulshettyacademy.com | with | below | templ ]</msg>
+<var>@{words_2}</var>
+<arg>${text_split}</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.425710" elapsed="0.000188"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-12-01T19:31:00.426094" level="INFO">['mentor@rahulshettyacademy.com', 'with', 'below', 'templ']</msg>
+<arg>${words_2}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.425991" elapsed="0.000137"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<msg time="2024-12-01T19:31:00.426342" level="INFO">${email} = mentor@rahulshettyacademy.com</msg>
+<var>${email}</var>
+<arg>${words_2}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.426214" elapsed="0.000157"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2024-12-01T19:31:00.426690" level="INFO">${email} = mentor@rahulshettyacademy.com</msg>
+<arg>${email}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.426475" elapsed="0.000247"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:31:00.411829" elapsed="0.014952"/>
+</kw>
+<kw name="Switch to parent window and enter the Email">
+<kw name="Switch Window" owner="SeleniumLibrary">
+<arg>MAIN</arg>
+<doc>Switches to browser window matching ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.427096" elapsed="0.015323"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:31:00.452253" level="INFO">Page title is 'LoginPage Practise | Rahul Shetty Academy'.</msg>
+<arg>LoginPage Practise | Rahul Shetty Academy</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.442615" elapsed="0.009918"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:31:00.453584" level="INFO">Typing text 'mentor@rahulshettyacademy.com' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.453272" elapsed="0.091685"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-12-01T19:31:05.582850" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-12-01T19:31:00.545154" elapsed="5.046938"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:31:00.426909" elapsed="5.169229"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2024-12-01T19:31:05.604511" elapsed="0.092673"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:49.347145" elapsed="16.350188"/>
+</test>
+<doc>Validating the child windows</doc>
+<status status="PASS" start="2024-12-01T19:30:49.215782" elapsed="16.482126"/>
+</suite>
+<status status="PASS" start="2024-12-01T19:30:49.202941" elapsed="16.495579"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="Tests">Tests</stat>
+<stat pass="1" fail="0" skip="0" id="s1-s1" name="testDemo7">Tests.testDemo7</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

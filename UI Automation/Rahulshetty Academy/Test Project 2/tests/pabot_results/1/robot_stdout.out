@@ -1,0 +1,27 @@
+==============================================================================
+Tests                                                                         
+==============================================================================
+Tests.dummyTest :: Verifying all the available items in the shop              
+==============================================================================
+Open Browser and Login to the rahulshetty Page                        | PASS |
+------------------------------------------------------------------------------
+Add Items to the cart                                                   
+  Traceback (most recent call last):
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/dummyTest.robot:124
+    T:  Add Items to the cart    
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/dummyTest.robot:125
+      Add Items To the Cart and Proceed    ${required_items}
+      |  ${required_items} = ['Blackberry', 'Nokia Edge'] (list)
+______________________________________________________________________________
+| FAIL |
+No keyword with name 'Add Items To the Cart and Proceed' found.
+------------------------------------------------------------------------------
+Tests.dummyTest :: Verifying all the available items in the shop      | FAIL |
+2 tests, 1 passed, 1 failed
+==============================================================================
+Tests                                                                 | FAIL |
+2 tests, 1 passed, 1 failed
+==============================================================================
+Output:  /Users/harsha/PycharmProjects/RobotFramework/tests/pabot_results/1/output.xml

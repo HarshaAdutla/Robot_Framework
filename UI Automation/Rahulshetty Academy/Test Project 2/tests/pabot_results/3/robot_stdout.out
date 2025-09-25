@@ -1,0 +1,67 @@
+==============================================================================
+Tests                                                                         
+==============================================================================
+Tests.testDemo10 :: Running a test template along with other test cases       
+==============================================================================
+Invalid Username                                                      | PASS |
+------------------------------------------------------------------------------
+Invalid Password                                                      | PASS |
+------------------------------------------------------------------------------
+Special Characters                                                    | PASS |
+------------------------------------------------------------------------------
+Add Item To The Cart                                                    
+  Traceback (most recent call last):
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo10.robot:30
+    T:  Add Item To The Cart    
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo10.robot:31
+      Verify Login Functionality    Open browser and go to rahulsheety page
+______________________________________________________________________________
+  
+  Traceback (most recent call last):
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo10.robot:30
+    T:  Add Item To The Cart    
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo10.robot:32
+      Verify Login Functionality    Fill the Login details and Form    ${User_name}    ${Valid_Password}
+      |  ${User_name} = rahulshettyacademy (str)
+      |  ${Valid_Password} = learning (str)
+______________________________________________________________________________
+  
+  Traceback (most recent call last):
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo10.robot:30
+    T:  Add Item To The Cart    
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo10.robot:34
+      Verify Login Functionality    Click on Add button
+______________________________________________________________________________
+  
+  Traceback (most recent call last):
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo10.robot:30
+    T:  Add Item To The Cart    
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo10.robot:35
+      Verify Login Functionality    Check in the cart
+______________________________________________________________________________
+| FAIL |
+Several failures occurred:
+
+1) Keyword 'Verify Login Functionality' expected 2 arguments, got 1.
+
+2) Keyword 'Verify Login Functionality' expected 2 arguments, got 3.
+
+3) Keyword 'Verify Login Functionality' expected 2 arguments, got 1.
+
+4) Keyword 'Verify Login Functionality' expected 2 arguments, got 1.
+------------------------------------------------------------------------------
+Tests.testDemo10 :: Running a test template along with other test ... | FAIL |
+4 tests, 3 passed, 1 failed
+==============================================================================
+Tests                                                                 | FAIL |
+4 tests, 3 passed, 1 failed
+==============================================================================
+Output:  /Users/harsha/PycharmProjects/RobotFramework/tests/pabot_results/3/output.xml

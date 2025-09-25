@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.9.2 on darwin)" generated="2024-12-01T19:30:30.431985" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/harsha/PycharmProjects/RobotFramework/tests">
+<suite id="s1-s1" name="dummyTest" source="/Users/harsha/PycharmProjects/RobotFramework/tests/dummyTest.robot">
+<test id="s1-s1-t1" name="Open Browser and Login to the rahulshetty Page" line="119">
+<kw name="Open chrome browser and go to rahulshetty">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:30.613049" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-12-01T19:30:30.612940" elapsed="4.714355"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2024-12-01T19:30:35.338228" elapsed="0.370807"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:35.709950" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-12-01T19:30:35.709436" elapsed="0.668434"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:30.612415" elapsed="5.766119"/>
+</kw>
+<kw name="Fill details">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:36.474609" level="INFO">Typing text 'rahulshettyacademy' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>rahulshettyacademy</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:36.461966" elapsed="0.807579"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:37.272490" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2024-12-01T19:30:37.397034" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>learning</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.271177" elapsed="0.236069"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:36.453808" elapsed="1.054041"/>
+</kw>
+<kw name="Perform Login function">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:37.510264" level="INFO">Clicking button 'id:signInBtn'.</msg>
+<arg>id:signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.509855" elapsed="0.132687"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-12-01T19:30:39.645814" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.644398" elapsed="2.002333"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:40.395992" level="INFO">Page title is 'ProtoCommerce'.</msg>
+<arg>ProtoCommerce</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2024-12-01T19:30:39.647787" elapsed="0.750008"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:37.509099" elapsed="2.902597"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:30.611988" elapsed="9.817573"/>
+</test>
+<test id="s1-s1-t2" name="Add Items to the cart" line="124">
+<kw name="Add Items To the Cart and Proceed">
+<msg time="2024-12-01T19:30:40.447100" level="FAIL">No keyword with name 'Add Items To the Cart and Proceed' found.</msg>
+<arg>${required_items}</arg>
+<status status="FAIL" start="2024-12-01T19:30:40.446634" elapsed="0.000778">No keyword with name 'Add Items To the Cart and Proceed' found.</status>
+</kw>
+<status status="FAIL" start="2024-12-01T19:30:40.435512" elapsed="0.013889">No keyword with name 'Add Items To the Cart and Proceed' found.</status>
+</test>
+<doc>Verifying all the available items in the shop</doc>
+<status status="FAIL" start="2024-12-01T19:30:30.444693" elapsed="10.005631"/>
+</suite>
+<status status="FAIL" start="2024-12-01T19:30:30.436237" elapsed="10.015523"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="1" skip="0" id="s1" name="Tests">Tests</stat>
+<stat pass="1" fail="1" skip="0" id="s1-s1" name="dummyTest">Tests.dummyTest</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2024-12-01T19:30:30.611529" level="ERROR">Error in file '/Users/harsha/PycharmProjects/RobotFramework/tests/dummyTest.robot' on line 8: Invalid resource file extension '.py'. Supported extensions are '.json', '.resource', '.rest', '.robot', '.rsrc', '.rst', '.tsv' and '.txt'.</msg>
+</errors>
+</robot>

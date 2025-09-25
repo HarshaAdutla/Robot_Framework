@@ -1,0 +1,1255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.9.2 on darwin)" generated="2025-06-15T10:50:09.616773" rpa="false" schemaversion="5">
+<suite id="s1" name="TestCases" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases">
+<suite id="s1-s1" name="TC01 Get Request" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC01_Get_Request.robot">
+<test id="s1-s1-t1" name="Get Request And Fetch Status Code" line="15">
+<kw name="Fetch User Details And verify Status Code">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:09.704867" level="INFO">Creating Session using : alias=Get_API, url=https://www.thetestingworldapi.com/, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>Get_API</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-15T10:50:09.704747" elapsed="0.000213"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.073391" level="INFO">GET Request : url=https://www.thetestingworldapi.com/api/studentsDetails/10511583 
+ path_url=/api/studentsDetails/10511583 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-06-15T10:50:13.074642" level="INFO">GET Response : url=https://www.thetestingworldapi.com/api/studentsDetails/10511583 
+ status=200, reason=OK 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sun, 15 Jun 2025 05:20:12 GMT', 'Content-Length': '131'} 
+ body={"status":"true","data":{"id":10511583,"first_name":"Harsh","middle_name":"Guru","last_name":"Reddy","date_of_birth":"05/07/1997"}} 
+ </msg>
+<msg time="2025-06-15T10:50:13.074919" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.075378" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>Get_API</arg>
+<arg>api/studentsDetails/10511583</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-06-15T10:50:09.705030" elapsed="3.370408"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>"Base URL is:" ${base_url}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.076127" elapsed="0.000803"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.078191" level="INFO">${Get_Response} = {"status":"true","data":{"id":10511583,"first_name":"Harsh","middle_name":"Guru","last_name":"Reddy","date_of_birth":"05/07/1997"}}</msg>
+<var>${Get_Response}</var>
+<arg>${response.content}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.077204" elapsed="0.001024"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.078622" level="INFO">"Response is:" {"status":"true","data":{"id":10511583,"first_name":"Harsh","middle_name":"Guru","last_name":"Reddy","date_of_birth":"05/07/1997"}}</msg>
+<arg>"Response is:" ${Get_Response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.078400" elapsed="0.000282"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.079413" level="INFO">"Status Code is: 200</msg>
+<arg>"Status Code is: ${response.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.078824" elapsed="0.000646"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.080255" level="INFO">${statusCode} = 200</msg>
+<var>${statusCode}</var>
+<arg>${response.status_code}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.079613" elapsed="0.000672"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${statusCode}</arg>
+<arg>200</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.080433" elapsed="0.000285"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:09.704420" elapsed="3.376434"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:09.704147" elapsed="3.377028"/>
+</test>
+<test id="s1-s1-t2" name="Get Request And Check With Wrong Status Code" line="19">
+<kw name="Fetch User Details And Verify With Wrong Status Code">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.082656" level="INFO">Creating Session using : alias=Get_API, url=https://www.thetestingworldapi.com/, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>Get_API</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-15T10:50:13.082464" elapsed="0.000435"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.114664" level="INFO">GET Request : url=https://www.thetestingworldapi.com/api/studentsDetails/1257834 
+ path_url=/api/studentsDetails/1257834 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-06-15T10:50:13.114772" level="INFO">GET Response : url=https://www.thetestingworldapi.com/api/studentsDetails/1257834 
+ status=200, reason=OK 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sun, 15 Jun 2025 05:20:12 GMT', 'Content-Length': '40'} 
+ body={"status":"false","msg":"No data Found"} 
+ </msg>
+<msg time="2025-06-15T10:50:13.114854" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.115012" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>Get_API</arg>
+<arg>api/studentsDetails/1257834</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.083046" elapsed="0.032025"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.116009" level="INFO">${statusCode} = 200</msg>
+<var>${statusCode}</var>
+<arg>${response.status_code}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.115271" elapsed="0.000770"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.116668" level="INFO">200</msg>
+<arg>${response.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.116201" elapsed="0.000514"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.117116" level="FAIL">200 != 400</msg>
+<arg>${statusCode}</arg>
+<arg>400</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.116836" elapsed="0.000376">200 != 400</status>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.082129" elapsed="0.035214">200 != 400</status>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.081475" elapsed="0.036380">200 != 400</status>
+</test>
+<doc>Here in this script I am going to hit an API with GET request.</doc>
+<status status="FAIL" start="2025-06-15T10:50:09.628861" elapsed="3.489493"/>
+</suite>
+<suite id="s1-s2" name="TC02 Validate Response Data" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC02_Validate_Response_Data.robot">
+<test id="s1-s2-t1" name="Get Request Fetch And Validate Content" line="13">
+<kw name="Get User Details and Validate The Response">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.215472" level="INFO">Creating Session using : alias=Get_API, url=https://www.thetestingworldapi.com/, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>Get_API</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-15T10:50:13.215391" elapsed="0.000217"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.253441" level="INFO">GET Request : url=https://www.thetestingworldapi.com/api/studentsDetails/10511584 
+ path_url=/api/studentsDetails/10511584 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-06-15T10:50:13.253493" level="INFO">GET Response : url=https://www.thetestingworldapi.com/api/studentsDetails/10511584 
+ status=200, reason=OK 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sun, 15 Jun 2025 05:20:12 GMT', 'Content-Length': '130'} 
+ body={"status":"true","data":{"id":10511584,"first_name":"Testing","middle_name":"E","last_name":"World","date_of_birth":"12/12/1990"}} 
+ </msg>
+<msg time="2025-06-15T10:50:13.253532" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.253597" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>Get_API</arg>
+<arg>${relative_url}${student_id}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.215668" elapsed="0.037944"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${response.content}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.253692" elapsed="0.000291"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.254281" level="INFO">{"status":"true","data":{"id":10511584,"first_name":"Testing","middle_name":"E","last_name":"World","date_of_birth":"12/12/1990"}}</msg>
+<arg>${response.content}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.254050" elapsed="0.000255"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.254625" level="INFO">${json_response} = {'status': 'true', 'data': {'id': 10511584, 'first_name': 'Testing', 'middle_name': 'E', 'last_name': 'World', 'date_of_birth': '12/12/1990'}}</msg>
+<var>${json_response}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.254367" elapsed="0.000285"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.254787" level="INFO">{'status': 'true', 'data': {'id': 10511584, 'first_name': 'Testing', 'middle_name': 'E', 'last_name': 'World', 'date_of_birth': '12/12/1990'}}</msg>
+<arg>${json_response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.254716" elapsed="0.000093"/>
+</kw>
+<kw name="Get Value From Json" owner="JSONLibrary">
+<msg time="2025-06-15T10:50:13.269729" level="INFO">@{first_name_as_list} = [ Testing ]</msg>
+<var>@{first_name_as_list}</var>
+<arg>${json_response}</arg>
+<arg>data.first_name</arg>
+<doc>Get Value From JSON using JSONPath</doc>
+<status status="PASS" start="2025-06-15T10:50:13.254864" elapsed="0.014881"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<msg time="2025-06-15T10:50:13.269912" level="INFO">${f_name} = Testing</msg>
+<var>${f_name}</var>
+<arg>${first_name_as_list}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.269815" elapsed="0.000109"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${f_name}</arg>
+<arg>Testing</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.269983" elapsed="0.000088"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.215239" elapsed="0.054866"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.214994" elapsed="0.055184"/>
+</test>
+<doc>Here in this script I am going to validate some of the data from the response</doc>
+<status status="PASS" start="2025-06-15T10:50:13.119104" elapsed="0.151208"/>
+</suite>
+<suite id="s1-s3" name="TC03 Get Request With Params" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC03_Get_Request_With_Params.robot">
+<test id="s1-s3-t1" name="Get Request With Params" line="12">
+<kw name="Get User details Using Params">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.272074" level="INFO">&amp;{parameters} = { page=2 }</msg>
+<var>&amp;{parameters}</var>
+<arg>page=2</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.271949" elapsed="0.000138"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.272215" level="INFO">Creating Session using : alias=Get_API, url=https://reqres.in/, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>Get_API</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-15T10:50:13.272146" elapsed="0.000138"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.319352" level="INFO">GET Request : url=https://reqres.in/api/users?page=2 
+ path_url=/api/users?page=2 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-06-15T10:50:13.319404" level="INFO">GET Response : url=https://reqres.in/api/users?page=2 
+ status=200, reason=OK 
+ headers={'Date': 'Sun, 15 Jun 2025 05:20:13 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Content-Encoding': 'gzip', 'Report-To': '{"group":"heroku-nel","max_age":3600,"endpoints":[{"url":"https://nel.heroku.com/reports?ts=1749950233&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;s=Jlhr8cYl%2FhP43OxMHLWDsN5Eo2hzVpZ6uHiyq%2Bt5%2BLM%3D"}]}', 'Reporting-Endpoints': 'heroku-nel=https://nel.heroku.com/reports?ts=1749950233&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;s=Jlhr8cYl%2FhP43OxMHLWDsN5Eo2hzVpZ6uHiyq%2Bt5%2BLM%3D', 'Nel': '{"report_to":"heroku-nel","max_age":3600,"success_fraction":0.005,"failure_fraction":0.05,"response_headers":["Via"]}', 'X-Powered-By': 'Express', 'Access-Control-Allow-Origin': '*', 'Ratelimit-Policy': '100;w=60', 'Ratelimit-Limit': '100', 'Ratelimit-Remaining': '97', 'Ratelimit-Reset': '37', 'Etag': 'W/"440-ZjsmMKR8P3usr2uJZbOCGCxC3Uw"', 'Via': '1.1 vegur', 'Cache-Control': 'max-age=14400', 'Cf-Cache-Status': 'HIT', 'Age': '3173', 'Vary': 'Accept-Encoding', 'Server': 'cloudflare', 'Cf-Ray': '94ff9df35e893c0c-BLR', 'server-timing': 'cfL4;desc="?proto=TCP&amp;rtt=3700&amp;min_rtt=3695&amp;rtt_var=1395&amp;sent=5&amp;recv=6&amp;lost=0&amp;retrans=0&amp;sent_bytes=2834&amp;recv_bytes=775&amp;delivery_rate=1082730&amp;cwnd=252&amp;unsent_bytes=0&amp;cid=b47e2dd28c9a85bf&amp;ts=24&amp;x=0"'} 
+ body={"page":2,"per_page":6,"total":12,"total_pages":2,"data":[{"id":7,"email":"michael.lawson@reqres.in","first_name":"Michael","last_name":"Lawson","avatar":"https://reqres.in/img/faces/7-image.jpg"},{"id":8,"email":"lindsay.ferguson@reqres.in","first_name":"Lindsay","last_name":"Ferguson","avatar":"https://reqres.in/img/faces/8-image.jpg"},{"id":9,"email":"tobias.funke@reqres.in","first_name":"Tobias","last_name":"Funke","avatar":"https://reqres.in/img/faces/9-image.jpg"},{"id":10,"email":"byron.fields@reqres.in","first_name":"Byron","last_name":"Fields","avatar":"https://reqres.in/img/faces/10-image.jpg"},{"id":11,"email":"george.edwards@reqres.in","first_name":"George","last_name":"Edwards","avatar":"https://reqres.in/img/faces/11-image.jpg"},{"id":12,"email":"rachel.howell@reqres.in","first_name":"Rachel","last_name":"Howell","avatar":"https://reqres.in/img/faces/12-image.jpg"}],"support":{"url":"https://contentcaddy.io?utm_source=reqres&amp;utm_medium=json&amp;utm_campaign=referral","text":"Tired of writing endless social media content? Let Content Caddy generate it for you."}} 
+ </msg>
+<msg time="2025-06-15T10:50:13.319495" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'reqres.in'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.319559" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>Get_API</arg>
+<arg>api/users</arg>
+<arg>params=${parameters}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.272337" elapsed="0.047237"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.320011" level="INFO">${json_response} = {'page': 2, 'per_page': 6, 'total': 12, 'total_pages': 2, 'data': [{'id': 7, 'email': 'michael.lawson@reqres.in', 'first_name': 'Michael', 'last_name': 'Lawson', 'avatar': 'https://reqres.in/img/faces...</msg>
+<var>${json_response}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.319663" elapsed="0.000377"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${json_response}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.320116" elapsed="0.000144"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.320444" level="INFO">{'page': 2, 'per_page': 6, 'total': 12, 'total_pages': 2, 'data': [{'id': 7, 'email': 'michael.lawson@reqres.in', 'first_name': 'Michael', 'last_name': 'Lawson', 'avatar': 'https://reqres.in/img/faces/7-image.jpg'}, {'id': 8, 'email': 'lindsay.ferguson@reqres.in', 'first_name': 'Lindsay', 'last_name': 'Ferguson', 'avatar': 'https://reqres.in/img/faces/8-image.jpg'}, {'id': 9, 'email': 'tobias.funke@reqres.in', 'first_name': 'Tobias', 'last_name': 'Funke', 'avatar': 'https://reqres.in/img/faces/9-image.jpg'}, {'id': 10, 'email': 'byron.fields@reqres.in', 'first_name': 'Byron', 'last_name': 'Fields', 'avatar': 'https://reqres.in/img/faces/10-image.jpg'}, {'id': 11, 'email': 'george.edwards@reqres.in', 'first_name': 'George', 'last_name': 'Edwards', 'avatar': 'https://reqres.in/img/faces/11-image.jpg'}, {'id': 12, 'email': 'rachel.howell@reqres.in', 'first_name': 'Rachel', 'last_name': 'Howell', 'avatar': 'https://reqres.in/img/faces/12-image.jpg'}], 'support': {'url': 'https://contentcaddy.io?utm_source=reqres&amp;utm_medium=json&amp;utm_campaign=referral', 'text': 'Tired of writing endless social media content? Let Content Caddy generate it for you.'}}</msg>
+<arg>${json_response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.320341" elapsed="0.000137"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.320543" elapsed="0.000295"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.321158" level="INFO">200</msg>
+<arg>${response.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.320906" elapsed="0.000278"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.271826" elapsed="0.049394"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.271638" elapsed="0.049661"/>
+</test>
+<doc>Here in this Script I am going to pass parameters to the request. We have onl;y param available for the API which I used here.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.270584" elapsed="0.050868"/>
+</suite>
+<suite id="s1-s4" name="TC04 Post Request" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC04_Post_Request.robot">
+<test id="s1-s4-t1" name="Create New Resource Using Post Request" line="11">
+<kw name="Add New User To The Server">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.323493" level="INFO">Creating Session using : alias=PostAPI, url=https://thetestingworldapi.com, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>PostAPI</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-15T10:50:13.323407" elapsed="0.000172"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.323806" level="INFO">&amp;{body} = { first_name=Harshavardhan | middle_name=Reddy | last_name=Nothing | date_of_birt=05/07/1998 }</msg>
+<var>&amp;{body}</var>
+<arg>first_name=Harshavardhan</arg>
+<arg>middle_name=Reddy</arg>
+<arg>last_name=Nothing</arg>
+<arg>date_of_birt=05/07/1998</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.323657" elapsed="0.000164"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.324011" level="INFO">&amp;{header} = { Content-Type=application/json }</msg>
+<var>&amp;{header}</var>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.323900" elapsed="0.000125"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.396891" level="INFO">POST Request : url=https://thetestingworldapi.com/api/studentsDetails 
+ path_url=/api/studentsDetails 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '88'} 
+ body=first_name=Harshavardhan&amp;middle_name=Reddy&amp;last_name=Nothing&amp;date_of_birt=05%2F07%2F1998 
+ </msg>
+<msg time="2025-06-15T10:50:13.396953" level="INFO">POST Response : url=https://thetestingworldapi.com/api/studentsDetails 
+ status=400, reason=Bad Request 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sun, 15 Jun 2025 05:20:12 GMT', 'Content-Length': '96'} 
+ body={"Message":"The request is invalid.","ModelState":{"studentsDetail":["An error has occurred."]}} 
+ </msg>
+<msg time="2025-06-15T10:50:13.397036" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.397131" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: https://thetestingworldapi.com/api/studentsDetails</msg>
+<var>${response}</var>
+<arg>PostAPI</arg>
+<arg>${post_url}</arg>
+<arg>data=${body}</arg>
+<arg>headers=${header}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.324092" elapsed="0.075052">HTTPError: 400 Client Error: Bad Request for url: https://thetestingworldapi.com/api/studentsDetails</status>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${post_json_response}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.399296" elapsed="0.000022"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>${post_json_response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.399423" elapsed="0.000016"/>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.323263" elapsed="0.076269">HTTPError: 400 Client Error: Bad Request for url: https://thetestingworldapi.com/api/studentsDetails</status>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.323027" elapsed="0.076711">HTTPError: 400 Client Error: Bad Request for url: https://thetestingworldapi.com/api/studentsDetails</status>
+</test>
+<doc>Here in this script I am going to add new data using POST Request</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.321833" elapsed="0.078154"/>
+</suite>
+<suite id="s1-s5" name="TC05 Delete Request" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC05_Delete_Request.robot">
+<test id="s1-s5-t1" name="Delete User From The Server" line="14">
+<kw name="Remove User Details Using Delete Request">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.403221" level="INFO">Creating Session using : alias=DeleteAPI, url=https://www.thetestingworldapi.com/, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>DeleteAPI</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-15T10:50:13.403084" elapsed="0.000268"/>
+</kw>
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.454282" level="INFO">DELETE Request : url=https://www.thetestingworldapi.com/api/studentsDetails/10553691 
+ path_url=/api/studentsDetails/10553691 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2025-06-15T10:50:13.454367" level="INFO">DELETE Response : url=https://www.thetestingworldapi.com/api/studentsDetails/10553691 
+ status=200, reason=OK 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sun, 15 Jun 2025 05:20:12 GMT', 'Content-Length': '43'} 
+ body={"status":"false","msg":"record not found"} 
+ </msg>
+<msg time="2025-06-15T10:50:13.454447" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.454580" level="INFO">${delete_response} = &lt;Response [200]&gt;</msg>
+<var>${delete_response}</var>
+<arg>DeleteAPI</arg>
+<arg>${delete_url}${user_id}</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.403466" elapsed="0.051146"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.455456" level="INFO">${status_code} = 200</msg>
+<var>${status_code}</var>
+<arg>${delete_response.status_code}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.454788" elapsed="0.000699"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.455836" level="INFO">"Status Code is:" 200</msg>
+<arg>"Status Code is:" ${status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.455649" elapsed="0.000244"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status_code}</arg>
+<arg>200</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.456037" elapsed="0.000224"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.457066" level="INFO">${json_delete_response} = {'status': 'false', 'msg': 'record not found'}</msg>
+<var>${json_delete_response}</var>
+<arg>${delete_response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.456412" elapsed="0.000685"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.457422" level="INFO">{'status': 'false', 'msg': 'record not found'}</msg>
+<arg>${json_delete_response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.457248" elapsed="0.000228"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.402865" elapsed="0.054686"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.402519" elapsed="0.055197"/>
+</test>
+<doc>Deleting A resource/user using DELETE Request</doc>
+<status status="PASS" start="2025-06-15T10:50:13.400450" elapsed="0.057586"/>
+</suite>
+<suite id="s1-s6" name="TC06 Put Request" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC06_Put_Request.robot">
+<test id="s1-s6-t1" name="Update User Details Using PUT Request" line="14">
+<kw name="Update User Details On The Server">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.464176" level="INFO">Creating Session using : alias=PutAPI, url=https://www.thetestingworldapi.com/, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>PutAPI</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-15T10:50:13.464012" elapsed="0.000316"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.464780" level="INFO">&amp;{body} = { id=10553694 | first_name=Daambar | middle_name=Neekendhuku Ra | last_name=QA | date_of_birth=19/11/1991 }</msg>
+<var>&amp;{body}</var>
+<arg>id=10553694</arg>
+<arg>first_name=Daambar</arg>
+<arg>middle_name=Neekendhuku Ra</arg>
+<arg>last_name=QA</arg>
+<arg>date_of_birth=19/11/1991</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.464476" elapsed="0.000332"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.465146" level="INFO">&amp;{header} = { Content-Type=application/json }</msg>
+<var>&amp;{header}</var>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.464948" elapsed="0.000223"/>
+</kw>
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.495066" level="INFO">PUT Request : url=https://www.thetestingworldapi.com/api/studentsDetails/10553694 
+ path_url=/api/studentsDetails/10553694 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '99'} 
+ body=id=10553694&amp;first_name=Daambar&amp;middle_name=Neekendhuku+Ra&amp;last_name=QA&amp;date_of_birth=19%2F11%2F1991 
+ </msg>
+<msg time="2025-06-15T10:50:13.495154" level="INFO">PUT Response : url=https://www.thetestingworldapi.com/api/studentsDetails/10553694 
+ status=400, reason=Bad Request 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sun, 15 Jun 2025 05:20:12 GMT', 'Content-Length': '96'} 
+ body={"Message":"The request is invalid.","ModelState":{"studentsDetail":["An error has occurred."]}} 
+ </msg>
+<msg time="2025-06-15T10:50:13.495244" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.495368" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/10553694</msg>
+<var>${response}</var>
+<arg>PutAPI</arg>
+<arg>${put_url}${student_id}</arg>
+<arg>data=${body}</arg>
+<arg>headers=${header}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.465300" elapsed="0.030295">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/10553694</status>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${put_json_response}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.495802" elapsed="0.000030"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>${put_json_response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.495982" elapsed="0.000023"/>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.463752" elapsed="0.032385">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/10553694</status>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.462532" elapsed="0.033804">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/10553694</status>
+</test>
+<doc>Here in this script I am going to update an existing users data using PUT Request.</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.458655" elapsed="0.037964"/>
+</suite>
+<suite id="s1-s7" name="TC07 End To End" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC07_End_To_End.robot">
+<test id="s1-s7-t1" name="Add New User To The Server" line="34">
+<kw name="Create New User Using Post Request">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.501911" level="INFO">&amp;{body} = { first_name=Harshavardhan | middle_name=Reddy | last_name=Nothing | date_of_birth=5/7/1996 }</msg>
+<var>&amp;{body}</var>
+<arg>first_name=Harshavardhan</arg>
+<arg>middle_name=Reddy</arg>
+<arg>last_name=Nothing</arg>
+<arg>date_of_birth=5/7/1996</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.501645" elapsed="0.000297"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.502270" level="INFO">&amp;{header} = { Content-type=application/json }</msg>
+<var>&amp;{header}</var>
+<arg>Content-type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.502084" elapsed="0.000208"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.502649" level="FAIL">Non-existing index or alias 'PosTestingWorldAPItAPI'.</msg>
+<var>${response}</var>
+<arg>PosTestingWorldAPItAPI</arg>
+<arg>${post_url}</arg>
+<arg>data=${body}</arg>
+<arg>headers=${header}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.502393" elapsed="0.000788">Non-existing index or alias 'PosTestingWorldAPItAPI'.</status>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${post_response}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.503311" elapsed="0.000018"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${statusCode}</var>
+<arg>${post_response.status_code}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.503421" elapsed="0.000015"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<var>${status_code}</var>
+<arg>${statusCode}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.503524" elapsed="0.000015"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status_code}</arg>
+<arg>201</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.503627" elapsed="0.000014"/>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.501382" elapsed="0.002342">Non-existing index or alias 'PosTestingWorldAPItAPI'.</status>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.500963" elapsed="0.002906">Non-existing index or alias 'PosTestingWorldAPItAPI'.</status>
+</test>
+<test id="s1-s7-t2" name="Fetch User Details From The Server" line="37">
+<kw name="Fetch user Details Using Get Request">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.505061" level="INFO">Creating Session using : alias=TestingWorldAPI, url=https://www.thetestingworldapi.com/, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>TestingWorldAPI</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-15T10:50:13.504932" elapsed="0.000278"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.533227" level="INFO">GET Request : url=https://www.thetestingworldapi.com/api/studentsDetails/10553706 
+ path_url=/api/studentsDetails/10553706 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-06-15T10:50:13.533311" level="INFO">GET Response : url=https://www.thetestingworldapi.com/api/studentsDetails/10553706 
+ status=200, reason=OK 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sun, 15 Jun 2025 05:20:12 GMT', 'Content-Length': '40'} 
+ body={"status":"false","msg":"No data Found"} 
+ </msg>
+<msg time="2025-06-15T10:50:13.533371" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.533479" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>TestingWorldAPI</arg>
+<arg>${get_url}10553706</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.505312" elapsed="0.028196"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.534282" level="INFO">${get_response} = {'status': 'false', 'msg': 'No data Found'}</msg>
+<var>${get_response}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.533659" elapsed="0.000657"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.534944" level="INFO">${statusCode} = 200</msg>
+<var>${statusCode}</var>
+<arg>${response.status_code}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.534449" elapsed="0.000517"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.535239" level="INFO">${status_code} = 200</msg>
+<var>${status_code}</var>
+<arg>${statusCode}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.535070" elapsed="0.000190"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status_code}</arg>
+<arg>200</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.535361" elapsed="0.000151"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.535829" level="INFO">${get_response} = {'status': 'false', 'msg': 'No data Found'}</msg>
+<arg>${get_response}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.535618" elapsed="0.000294"/>
+</kw>
+<kw name="Get Value From Json" owner="JSONLibrary">
+<msg time="2025-06-15T10:50:13.557023" level="INFO">@{user_id_as_list} = [ ]</msg>
+<var>@{user_id_as_list}</var>
+<arg>${get_response}</arg>
+<arg>data.id</arg>
+<doc>Get Value From JSON using JSONPath</doc>
+<status status="PASS" start="2025-06-15T10:50:13.536012" elapsed="0.021032"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<msg time="2025-06-15T10:50:13.557288" level="FAIL">IndexError: Given index 0 is out of the range 0--1.</msg>
+<var>${user_id}</var>
+<arg>${user_id_as_list}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.557144" elapsed="0.000199">IndexError: Given index 0 is out of the range 0--1.</status>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<arg>${user_id}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.557441" elapsed="0.000014"/>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.504721" elapsed="0.052799">IndexError: Given index 0 is out of the range 0--1.</status>
+</kw>
+<tag>SMOKE</tag>
+<status status="FAIL" start="2025-06-15T10:50:13.504068" elapsed="0.053570">IndexError: Given index 0 is out of the range 0--1.</status>
+</test>
+<test id="s1-s7-t3" name="Change User Information" line="41">
+<kw name="Update User Details Using Put Request">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.558378" level="INFO">&amp;{body} = { first_name=Namaste | middle-name=Guru | last_name=good morning | date_of_birth=5/7/1994 }</msg>
+<var>&amp;{body}</var>
+<arg>first_name=Namaste</arg>
+<arg>middle-name=Guru</arg>
+<arg>last_name=good morning</arg>
+<arg>date_of_birth=5/7/1994</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.558204" elapsed="0.000193"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.558618" level="INFO">&amp;{header} = { Content-Type=application/json }</msg>
+<var>&amp;{header}</var>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.558488" elapsed="0.000145"/>
+</kw>
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.578045" level="INFO">PUT Request : url=https://www.thetestingworldapi.com/api/studentsDetails/%7Bid%7D10553694 
+ path_url=/api/studentsDetails/%7Bid%7D10553694 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '85'} 
+ body=first_name=Namaste&amp;middle-name=Guru&amp;last_name=good+morning&amp;date_of_birth=5%2F7%2F1994 
+ </msg>
+<msg time="2025-06-15T10:50:13.578092" level="INFO">PUT Response : url=https://www.thetestingworldapi.com/api/studentsDetails/%7Bid%7D10553694 
+ status=400, reason=Bad Request 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sun, 15 Jun 2025 05:20:12 GMT', 'Content-Length': '37'} 
+ body={"Message":"The request is invalid."} 
+ </msg>
+<msg time="2025-06-15T10:50:13.578135" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.578197" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/%7Bid%7D10553694</msg>
+<var>${response}</var>
+<arg>TestingWorldAPI</arg>
+<arg>${put_url}${student_id}</arg>
+<arg>data=${body}</arg>
+<arg>headers=${header}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.558704" elapsed="0.019583">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/%7Bid%7D10553694</status>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${statusCode}</var>
+<arg>${response.status_code}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.578395" elapsed="0.000015"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<var>${status_code}</var>
+<arg>${statusCode}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.578484" elapsed="0.000012"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status_code}</arg>
+<arg>200</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.578566" elapsed="0.000012"/>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.558030" elapsed="0.020611">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/%7Bid%7D10553694</status>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.557780" elapsed="0.020978">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/%7Bid%7D10553694</status>
+</test>
+<test id="s1-s7-t4" name="Remove User From The Server" line="44">
+<kw name="Delete User Details From The Server">
+<msg time="2025-06-15T10:50:13.579671" level="FAIL">Variable '${user_id}' not found.</msg>
+<arg>${user_id}</arg>
+<status status="FAIL" start="2025-06-15T10:50:13.579174" elapsed="0.000523">Variable '${user_id}' not found.</status>
+</kw>
+<tag>SMOKE</tag>
+<status status="FAIL" start="2025-06-15T10:50:13.578904" elapsed="0.000903">Variable '${user_id}' not found.</status>
+</test>
+<doc>In  this script ia m going perform and end to end testing. Means I will be using Get, Post, Put, Delete Requests.</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.497182" elapsed="0.082820"/>
+</suite>
+<suite id="s1-s8" name="TC08 Verify Details" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC08_Verify_Details.robot">
+<test id="s1-s8-t1" name="Fetch User Details And Verify" line="18">
+<kw name="Fetch User Details">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.583723" level="INFO">Creating Session using : alias=GetAPI, url=https://thetestingworldapi.com/, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>GetAPI</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-15T10:50:13.583618" elapsed="0.000209"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.608424" level="INFO">GET Request : url=https://thetestingworldapi.com/api/studentsDetails/10553706 
+ path_url=/api/studentsDetails/10553706 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-06-15T10:50:13.608474" level="INFO">GET Response : url=https://thetestingworldapi.com/api/studentsDetails/10553706 
+ status=200, reason=OK 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sun, 15 Jun 2025 05:20:12 GMT', 'Content-Length': '40'} 
+ body={"status":"false","msg":"No data Found"} 
+ </msg>
+<msg time="2025-06-15T10:50:13.608521" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.608632" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>GetAPI</arg>
+<arg>${get_url}${student_id}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.583912" elapsed="0.024740"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.609237" level="INFO">${get_json_response} = {'status': 'false', 'msg': 'No data Found'}</msg>
+<var>${get_json_response}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.608757" elapsed="0.000499"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.609550" level="INFO">${get_json_response} = {'status': 'false', 'msg': 'No data Found'}</msg>
+<arg>${get_json_response}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.609354" elapsed="0.000227"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.610084" level="INFO">${status_code_as_integer} = 200</msg>
+<var>${status_code_as_integer}</var>
+<arg>${response.status_code}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.609669" elapsed="0.000433"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.610337" level="INFO">${status_code} = 200</msg>
+<var>${status_code}</var>
+<arg>${status_code_as_integer}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.610192" elapsed="0.000162"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${status_Code}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.610440" elapsed="0.000121"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status_Code}</arg>
+<arg>200</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.610647" elapsed="0.000127"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.583442" elapsed="0.027380"/>
+</kw>
+<kw name="Verify First Name And Middle Name And Lat Name">
+<kw name="Get Value From Json" owner="JSONLibrary">
+<msg time="2025-06-15T10:50:13.629612" level="INFO">@{f_name_list} = [ ]</msg>
+<var>@{f_name_list}</var>
+<arg>${get_json_response}</arg>
+<arg>data.first_name</arg>
+<doc>Get Value From JSON using JSONPath</doc>
+<status status="PASS" start="2025-06-15T10:50:13.611157" elapsed="0.018474"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<msg time="2025-06-15T10:50:13.629848" level="FAIL">IndexError: Given index 0 is out of the range 0--1.</msg>
+<var>${actual_first_name}</var>
+<arg>${f_name_list}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.629720" elapsed="0.000177">IndexError: Given index 0 is out of the range 0--1.</status>
+</kw>
+<kw name="Should Be Empty" owner="BuiltIn">
+<arg>${actual_first_name}</arg>
+<doc>Verifies that the given item is empty.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.629980" elapsed="0.000013"/>
+</kw>
+<kw name="Get Value From Json" owner="JSONLibrary">
+<var>@{m_name_list}</var>
+<arg>${get_json_response}</arg>
+<arg>data.middle_name</arg>
+<doc>Get Value From JSON using JSONPath</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.630058" elapsed="0.000012"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<var>${actual_middle_name}</var>
+<arg>${m_name_list}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.630137" elapsed="0.000010"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${actual_middle_name}</arg>
+<arg>${expected_middle_name}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.630211" elapsed="0.000011"/>
+</kw>
+<kw name="Get Value From Json" owner="JSONLibrary">
+<var>@{l_name_list}</var>
+<arg>${get_json_response}</arg>
+<arg>data.last_name</arg>
+<doc>Get Value From JSON using JSONPath</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.630281" elapsed="0.000011"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<var>${actual_last_name}</var>
+<arg>${l_name_list}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.630352" elapsed="0.000009"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${actual_last_name}</arg>
+<arg>${expected_last_name}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.630418" elapsed="0.000009"/>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.610982" elapsed="0.019500">IndexError: Given index 0 is out of the range 0--1.</status>
+</kw>
+<kw name="Verify Date Of Birth">
+<status status="NOT RUN" start="2025-06-15T10:50:13.630589" elapsed="0.000013"/>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.582948" elapsed="0.047748">IndexError: Given index 0 is out of the range 0--1.</status>
+</test>
+<doc>Here In this script I am going to fetch one user details and I am verifying all the details with the expected values.</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.580416" elapsed="0.050441"/>
+</suite>
+<suite id="s1-s9" name="TC09 Using Custom Keywords" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC09_Using_Custom_Keywords.robot">
+<test id="s1-s9-t1" name="Get User Details Using User ID" line="19">
+<kw name="Fetch User Details Using Get Request" owner="resource2">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.638138" level="INFO">Creating Session using : alias=GetAPI, url=https://www.thetestingworldapi.com/, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>GetAPI</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-15T10:50:13.638051" elapsed="0.000174"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.666859" level="INFO">GET Request : url=https://www.thetestingworldapi.com/api/studentsDetails/10553707 
+ path_url=/api/studentsDetails/10553707 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-06-15T10:50:13.666908" level="INFO">GET Response : url=https://www.thetestingworldapi.com/api/studentsDetails/10553707 
+ status=200, reason=OK 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sun, 15 Jun 2025 05:20:12 GMT', 'Content-Length': '124'} 
+ body={"status":"true","data":{"id":10553707,"first_name":"Tester","middle_name":"","last_name":"B","date_of_birth":"19/11/1991"}} 
+ </msg>
+<msg time="2025-06-15T10:50:13.666955" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.667025" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>GetAPI</arg>
+<arg>${get_url}10553707</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.638299" elapsed="0.028792"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.667590" level="INFO">${json_response} = {'status': 'true', 'data': {'id': 10553707, 'first_name': 'Tester', 'middle_name': '', 'last_name': 'B', 'date_of_birth': '19/11/1991'}}</msg>
+<var>${json_response}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.667191" elapsed="0.000431"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.668039" level="INFO">${status_Code} = 200</msg>
+<var>${status_Code}</var>
+<arg>${response.status_code}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.667710" elapsed="0.000344"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.668311" level="INFO">${json_response} = {'status': 'true', 'data': {'id': 10553707, 'first_name': 'Tester', 'middle_name': '', 'last_name': 'B', 'date_of_birth': '19/11/1991'}}</msg>
+<arg>${json_response}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.668150" elapsed="0.000186"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.668554" level="INFO">${status_Code} = 200</msg>
+<arg>${status_Code}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.668412" elapsed="0.000166"/>
+</kw>
+<kw name="Get Value From Json" owner="JSONLibrary">
+<msg time="2025-06-15T10:50:13.684421" level="INFO">@{data_list} = [ {'id': 10553707, 'first_name': 'Tester', 'middle_name': '', 'last_name': 'B', 'date_of_birth': '19/11/1991'} ]</msg>
+<var>@{data_list}</var>
+<arg>${json_response}</arg>
+<arg>data</arg>
+<doc>Get Value From JSON using JSONPath</doc>
+<status status="PASS" start="2025-06-15T10:50:13.668651" elapsed="0.015788"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<msg time="2025-06-15T10:50:13.684628" level="INFO">${data} = {'id': 10553707, 'first_name': 'Tester', 'middle_name': '', 'last_name': 'B', 'date_of_birth': '19/11/1991'}</msg>
+<var>${data}</var>
+<arg>${data_list}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.684519" elapsed="0.000124"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.684844" level="INFO">${data} = {'id': 10553707, 'first_name': 'Tester', 'middle_name': '', 'last_name': 'B', 'date_of_birth': '19/11/1991'}</msg>
+<arg>${data}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.684718" elapsed="0.000149"/>
+</kw>
+<arg>${user_id} # Here we are passing the user id to the Test method and the test method is declared in the resource file.</arg>
+<status status="PASS" start="2025-06-15T10:50:13.637704" elapsed="0.047198"/>
+</kw>
+<kw name="Verify Status Code">
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.685222" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.685137" elapsed="0.000114"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.684999" elapsed="0.000286"/>
+</kw>
+<kw name="Fetch User First Name And Verify">
+<kw name="Fetch Value From The Data" owner="resource2">
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2025-06-15T10:50:13.685776" level="INFO">${expected_value} = Tester</msg>
+<var>${expected_value}</var>
+<arg>${data}</arg>
+<arg>${value}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.685662" elapsed="0.000127"/>
+</kw>
+<return>
+<value>${expected_value}</value>
+<status status="PASS" start="2025-06-15T10:50:13.685821" elapsed="0.000024"/>
+</return>
+<msg time="2025-06-15T10:50:13.685912" level="INFO">${f_name} = Tester</msg>
+<var>${f_name}</var>
+<arg>first_name</arg>
+<status status="PASS" start="2025-06-15T10:50:13.685522" elapsed="0.000401"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.686051" level="INFO">Tester</msg>
+<arg>${f_name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.685984" elapsed="0.000089"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${f_name}</arg>
+<arg>Tester</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.686131" elapsed="0.000087"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.685375" elapsed="0.000875"/>
+</kw>
+<kw name="Fetch User Middle Name And Verify">
+<kw name="Fetch Value From The Data" owner="resource2">
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2025-06-15T10:50:13.686710" level="INFO">${expected_value} = </msg>
+<var>${expected_value}</var>
+<arg>${data}</arg>
+<arg>${value}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.686603" elapsed="0.000119"/>
+</kw>
+<return>
+<value>${expected_value}</value>
+<status status="PASS" start="2025-06-15T10:50:13.686749" elapsed="0.000015"/>
+</return>
+<msg time="2025-06-15T10:50:13.686826" level="INFO">${m_name} = </msg>
+<var>${m_name}</var>
+<arg>middle_name</arg>
+<status status="PASS" start="2025-06-15T10:50:13.686467" elapsed="0.000370"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.686961" level="INFO"/>
+<arg>${m_name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.686897" elapsed="0.000084"/>
+</kw>
+<kw name="Should Be Empty" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.687098" level="INFO">Length is 0.</msg>
+<arg>${m_name}</arg>
+<doc>Verifies that the given item is empty.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.687035" elapsed="0.000085"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.686333" elapsed="0.000814"/>
+</kw>
+<kw name="Fetch User Last Name And Verify">
+<kw name="Fetch Value From The Data" owner="resource2">
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2025-06-15T10:50:13.687590" level="INFO">${expected_value} = B</msg>
+<var>${expected_value}</var>
+<arg>${data}</arg>
+<arg>${value}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.687487" elapsed="0.000115"/>
+</kw>
+<return>
+<value>${expected_value}</value>
+<status status="PASS" start="2025-06-15T10:50:13.687629" elapsed="0.000013"/>
+</return>
+<msg time="2025-06-15T10:50:13.687705" level="INFO">${l_name} = B</msg>
+<var>${l_name}</var>
+<arg>last_name</arg>
+<status status="PASS" start="2025-06-15T10:50:13.687362" elapsed="0.000355"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.687838" level="INFO">B</msg>
+<arg>${l_name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.687776" elapsed="0.000083"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${l_name}</arg>
+<arg>B</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.687916" elapsed="0.000085"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.687231" elapsed="0.000799"/>
+</kw>
+<kw name="Fetch User Dob Name And Verify">
+<kw name="Fetch Value From The Data" owner="resource2">
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2025-06-15T10:50:13.688589" level="INFO">${expected_value} = 19/11/1991</msg>
+<var>${expected_value}</var>
+<arg>${data}</arg>
+<arg>${value}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.688487" elapsed="0.000114"/>
+</kw>
+<return>
+<value>${expected_value}</value>
+<status status="PASS" start="2025-06-15T10:50:13.688654" elapsed="0.000014"/>
+</return>
+<msg time="2025-06-15T10:50:13.688734" level="INFO">${dob} = 19/11/1991</msg>
+<var>${dob}</var>
+<arg>date_of_birth</arg>
+<status status="PASS" start="2025-06-15T10:50:13.688353" elapsed="0.000392"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.688867" level="INFO">19/11/1991</msg>
+<arg>${dob}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.688803" elapsed="0.000086"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${dob}</arg>
+<arg>19/11/1991</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.688947" elapsed="0.000083"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.688113" elapsed="0.000948"/>
+</kw>
+<status status="PASS" start="2025-06-15T10:50:13.637455" elapsed="0.051676"/>
+</test>
+<doc>In this script I am going to create repeated keywords in resources file and then we will use them where ever we want.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.631212" elapsed="0.058059"/>
+</suite>
+<suite id="s1-s10" name="TC10 ReadJson" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC10_ReadJson.robot">
+<test id="s1-s10-t1" name="Create New User Using Json" line="24">
+<kw name="Fetch Request Content" owner="resource2">
+<kw name="Read Json Content With Python" owner="ReadJsonContent">
+<msg time="2025-06-15T10:50:13.737279" level="INFO">${json_body} = {'first_name': 'Thelidhu', 'middle_name': 'Bro', 'last_name': 'Neekendhuku', 'date_of_birth': 'Gurthuledhu'}</msg>
+<var>${json_body}</var>
+<status status="PASS" start="2025-06-15T10:50:13.693008" elapsed="0.044294"/>
+</kw>
+<return>
+<value>${json_body}</value>
+<status status="PASS" start="2025-06-15T10:50:13.737353" elapsed="0.000029"/>
+</return>
+<msg time="2025-06-15T10:50:13.737483" level="INFO">${json_content} = {'first_name': 'Thelidhu', 'middle_name': 'Bro', 'last_name': 'Neekendhuku', 'date_of_birth': 'Gurthuledhu'}</msg>
+<var>${json_content}</var>
+<status status="PASS" start="2025-06-15T10:50:13.692884" elapsed="0.044615"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.737811" level="INFO">&amp;{header} = { Content-Type=application/json }</msg>
+<var>&amp;{header}</var>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.737642" elapsed="0.000187"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-15T10:50:13.738040" level="INFO">{'first_name': 'Thelidhu', 'middle_name': 'Bro', 'last_name': 'Neekendhuku', 'date_of_birth': 'Gurthuledhu'}</msg>
+<arg>${json_content}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-15T10:50:13.737937" elapsed="0.000134"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.738273" level="INFO">Creating Session using : alias=PostAPI, url=https://www.thetestingworldapi.com/, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>PostAPI</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-15T10:50:13.738173" elapsed="0.000405"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-06-15T10:50:13.764968" level="INFO">POST Request : url=https://www.thetestingworldapi.com/api/studentsDetails/ 
+ path_url=/api/studentsDetails/ 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '83'} 
+ body=first_name=Thelidhu&amp;middle_name=Bro&amp;last_name=Neekendhuku&amp;date_of_birth=Gurthuledhu 
+ </msg>
+<msg time="2025-06-15T10:50:13.765025" level="INFO">POST Response : url=https://www.thetestingworldapi.com/api/studentsDetails/ 
+ status=400, reason=Bad Request 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sun, 15 Jun 2025 05:20:12 GMT', 'Content-Length': '96'} 
+ body={"Message":"The request is invalid.","ModelState":{"studentsDetail":["An error has occurred."]}} 
+ </msg>
+<msg time="2025-06-15T10:50:13.765101" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-15T10:50:13.765178" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/</msg>
+<var>${response}</var>
+<arg>PostAPI</arg>
+<arg>${post_url}</arg>
+<arg>data=${json_content}</arg>
+<arg>headers=${header}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.738684" elapsed="0.026610">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/</status>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>${response.content}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-06-15T10:50:13.765449" elapsed="0.000018"/>
+</kw>
+<status status="FAIL" start="2025-06-15T10:50:13.692696" elapsed="0.072919">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/</status>
+</test>
+<doc>Read Json Content Using Python</doc>
+<status status="FAIL" start="2025-06-15T10:50:13.689595" elapsed="0.076235"/>
+</suite>
+<status status="FAIL" start="2025-06-15T10:50:09.617619" elapsed="4.148709"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="9" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="2" skip="0">SMOKE</stat>
+</tag>
+<suite>
+<stat pass="5" fail="9" skip="0" id="s1" name="TestCases">TestCases</stat>
+<stat pass="1" fail="1" skip="0" id="s1-s1" name="TC01 Get Request">TestCases.TC01 Get Request</stat>
+<stat pass="1" fail="0" skip="0" id="s1-s2" name="TC02 Validate Response Data">TestCases.TC02 Validate Response Data</stat>
+<stat pass="1" fail="0" skip="0" id="s1-s3" name="TC03 Get Request With Params">TestCases.TC03 Get Request With Params</stat>
+<stat pass="0" fail="1" skip="0" id="s1-s4" name="TC04 Post Request">TestCases.TC04 Post Request</stat>
+<stat pass="1" fail="0" skip="0" id="s1-s5" name="TC05 Delete Request">TestCases.TC05 Delete Request</stat>
+<stat pass="0" fail="1" skip="0" id="s1-s6" name="TC06 Put Request">TestCases.TC06 Put Request</stat>
+<stat pass="0" fail="4" skip="0" id="s1-s7" name="TC07 End To End">TestCases.TC07 End To End</stat>
+<stat pass="0" fail="1" skip="0" id="s1-s8" name="TC08 Verify Details">TestCases.TC08 Verify Details</stat>
+<stat pass="1" fail="0" skip="0" id="s1-s9" name="TC09 Using Custom Keywords">TestCases.TC09 Using Custom Keywords</stat>
+<stat pass="0" fail="1" skip="0" id="s1-s10" name="TC10 ReadJson">TestCases.TC10 ReadJson</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-06-15T10:50:13.461063" level="ERROR">Error in file '/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC06_Put_Request.robot' on line 3: Importing library 'RobotFramework' failed: ModuleNotFoundError: No module named 'RobotFramework'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.9/bin
+  /Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2
+  /Users/harsha/PycharmProjects
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python39.zip
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages</msg>
+<msg time="2025-06-15T10:50:13.499413" level="ERROR">Error in file '/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC07_End_To_End.robot' on line 19: Importing library 'RobotFramework' failed: ModuleNotFoundError: No module named 'RobotFramework'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.9/bin
+  /Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2
+  /Users/harsha/PycharmProjects
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python39.zip
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages</msg>
+<msg time="2025-06-15T10:50:13.582094" level="ERROR">Error in file '/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC08_Verify_Details.robot' on line 4: Importing library 'RobotFramework' failed: ModuleNotFoundError: No module named 'RobotFramework'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.9/bin
+  /Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2
+  /Users/harsha/PycharmProjects
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python39.zip
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages</msg>
+<msg time="2025-06-15T10:50:13.632357" level="ERROR">Error in file '/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC09_Using_Custom_Keywords.robot' on line 10: Importing library 'RobotFramework' failed: ModuleNotFoundError: No module named 'RobotFramework'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.9/bin
+  /Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2
+  /Users/harsha/PycharmProjects
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python39.zip
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages</msg>
+<msg time="2025-06-15T10:50:13.635648" level="ERROR">Error in file '/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/resources/resource2.robot' on line 3: Importing library 'RobotFramework' failed: ModuleNotFoundError: No module named 'RobotFramework'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.9/bin
+  /Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2
+  /Users/harsha/PycharmProjects
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python39.zip
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages</msg>
+<msg time="2025-06-15T10:50:13.690784" level="ERROR">Error in file '/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC10_ReadJson.robot' on line 13: Importing library 'RobotFramework' failed: ModuleNotFoundError: No module named 'RobotFramework'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.9/bin
+  /Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2
+  /Users/harsha/PycharmProjects
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python39.zip
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages</msg>
+<msg time="2025-06-15T10:50:13.691841" level="ERROR">Error in file '/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/resources/resource2.robot' on line 3: Importing library 'RobotFramework' failed: ModuleNotFoundError: No module named 'RobotFramework'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.9/bin
+  /Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2
+  /Users/harsha/PycharmProjects
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python39.zip
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages</msg>
+</errors>
+</robot>

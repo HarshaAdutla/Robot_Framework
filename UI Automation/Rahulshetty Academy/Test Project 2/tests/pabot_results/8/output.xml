@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.9.2 on darwin)" generated="2024-12-01T19:30:41.299885" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/harsha/PycharmProjects/RobotFramework/tests">
+<suite id="s1-s1" name="testDemo3" source="/Users/harsha/PycharmProjects/RobotFramework/tests/testDemo3.robot">
+<test id="s1-s1-t1" name="Verify all the items in the shop home page" line="12">
+<kw name="Open browser and go to rahulsheety page">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:41.415197" level="INFO">Opening browser 'chrome' to base url 'https://rahulshettyacademy.com/loginpagePractise/'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>${Chrome_Driver_Path}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2024-12-01T19:30:41.414893" elapsed="3.455959"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2024-12-01T19:30:44.872031" elapsed="0.080275"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:41.414077" elapsed="3.538543"/>
+</kw>
+<kw name="Fill the login form">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:44.957153" level="INFO">Typing text 'rahulshettyacademy' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:44.954729" elapsed="0.267931"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:45.223998" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2024-12-01T19:30:45.274881" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:45.223458" elapsed="0.193122"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:45.417151" level="INFO">Clicking button 'signInBtn'.</msg>
+<arg>signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:45.416899" elapsed="0.087158"/>
+</kw>
+<arg>${User_name}</arg>
+<arg>${Valid_Password}</arg>
+<status status="PASS" start="2024-12-01T19:30:44.954004" elapsed="0.550226"/>
+</kw>
+<kw name="Wait for the page to load">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${element}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-12-01T19:30:45.505444" elapsed="3.016720"/>
+</kw>
+<arg>${Home_Page}</arg>
+<status status="PASS" start="2024-12-01T19:30:45.504494" elapsed="3.020069"/>
+</kw>
+<kw name="Verify the items in the shop">
+<kw name="Create List" owner="BuiltIn">
+<msg time="2024-12-01T19:30:48.526969" level="INFO">@{expected_List} = [ iphone X | Samsung Note 8 | Nokia Edge | Blackberry ]</msg>
+<var>@{expected_List}</var>
+<arg>iphone X</arg>
+<arg>Samsung Note 8</arg>
+<arg>Nokia Edge</arg>
+<arg>Blackberry</arg>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2024-12-01T19:30:48.526334" elapsed="0.000671"/>
+</kw>
+<kw name="Get WebElements" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:48.553165" level="INFO">${elements} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="c7fd92124b78ef4acd0a3f5f9535cdce", element="f.38E35D8884E6D0555AE3944E4F961935.d.66F85059228F5AE75567564BB4032428.e.17")&gt;, &lt;selenium.webdriv...</msg>
+<var>${elements}</var>
+<arg>css:.card-title</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:48.527320" elapsed="0.025894"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-12-01T19:30:48.562944" level="INFO">iphone X</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-12-01T19:30:48.555014" elapsed="0.007996"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="c7fd92124b78ef4acd0a3f5f9535cdce", element="f.38E35D8884E6D0555AE3944E4F961935.d.66F85059228F5AE75567564BB4032428.e.17")&gt;</var>
+<status status="PASS" start="2024-12-01T19:30:48.554834" elapsed="0.008238"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-12-01T19:30:48.568140" level="INFO">Samsung Note 8</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-12-01T19:30:48.563265" elapsed="0.004918"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="c7fd92124b78ef4acd0a3f5f9535cdce", element="f.38E35D8884E6D0555AE3944E4F961935.d.66F85059228F5AE75567564BB4032428.e.18")&gt;</var>
+<status status="PASS" start="2024-12-01T19:30:48.563168" elapsed="0.005064"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-12-01T19:30:48.572183" level="INFO">Nokia Edge</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-12-01T19:30:48.568407" elapsed="0.003813"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="c7fd92124b78ef4acd0a3f5f9535cdce", element="f.38E35D8884E6D0555AE3944E4F961935.d.66F85059228F5AE75567564BB4032428.e.19")&gt;</var>
+<status status="PASS" start="2024-12-01T19:30:48.568324" elapsed="0.003939"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-12-01T19:30:48.576415" level="INFO">Blackberry</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-12-01T19:30:48.572452" elapsed="0.003999"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="c7fd92124b78ef4acd0a3f5f9535cdce", element="f.38E35D8884E6D0555AE3944E4F961935.d.66F85059228F5AE75567564BB4032428.e.20")&gt;</var>
+<status status="PASS" start="2024-12-01T19:30:48.572340" elapsed="0.004151"/>
+</iter>
+<var>${element}</var>
+<value>@{elements}</value>
+<status status="PASS" start="2024-12-01T19:30:48.553895" elapsed="0.022629"/>
+</for>
+<status status="PASS" start="2024-12-01T19:30:48.525289" elapsed="0.051297"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:41.413760" elapsed="7.162933"/>
+</test>
+<doc>Verifying all the available items in the shop</doc>
+<status status="PASS" start="2024-12-01T19:30:41.320149" elapsed="7.257198"/>
+</suite>
+<status status="PASS" start="2024-12-01T19:30:41.307054" elapsed="7.270665"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="Tests">Tests</stat>
+<stat pass="1" fail="0" skip="0" id="s1-s1" name="testDemo3">Tests.testDemo3</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

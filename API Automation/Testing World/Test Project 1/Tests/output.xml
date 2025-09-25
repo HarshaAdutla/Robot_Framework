@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.9.2 on darwin)" generated="2025-05-27T22:06:17.172434" rpa="false" schemaversion="5">
+<suite id="s1" name="testDemo1" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 1/Tests/testDemo1.robot">
+<test id="s1-t1" name="Playing Around With A Dictionary" line="11">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-05-27T22:06:17.242967" level="INFO">&amp;{data} = { name=Harsha | lastName=Reddy | Age=28 | website=www.namaskarambrother.com }</msg>
+<var>&amp;{data}</var>
+<arg>name=Harsha</arg>
+<arg>lastName=Reddy</arg>
+<arg>Age=28</arg>
+<arg>website=www.namaskarambrother.com</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.242773" elapsed="0.000211"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-05-27T22:06:17.243163" level="INFO">{'name': 'Harsha', 'lastName': 'Reddy', 'Age': '28', 'website': 'www.namaskarambrother.com'}</msg>
+<arg>${data}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.243082" elapsed="0.000104"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<msg time="2025-05-27T22:06:17.243347" level="INFO">False</msg>
+<arg>${data}</arg>
+<arg>name</arg>
+<arg>lastName</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.243252" elapsed="0.000114"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-05-27T22:06:17.243520" level="INFO">28,Harsha</msg>
+<arg>${data}[Age],${data}[name]</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.243437" elapsed="0.000103"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2025-05-27T22:06:17.243685" level="INFO">${url} = www.namaskarambrother.com</msg>
+<var>${url}</var>
+<arg>${data}</arg>
+<arg>website</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.243605" elapsed="0.000091"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-05-27T22:06:17.243817" level="INFO">www.namaskarambrother.com</msg>
+<arg>${url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.243762" elapsed="0.000074"/>
+</kw>
+<status status="PASS" start="2025-05-27T22:06:17.242310" elapsed="0.001590"/>
+</test>
+<test id="s1-t2" name="Add Book In To Library DataBase" line="22">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-05-27T22:06:17.244295" level="INFO">&amp;{req_body} = { name=Na Karma | isbn=HR | aisle=10012 | author=Cheppanu }</msg>
+<var>&amp;{req_body}</var>
+<arg>name=Na Karma</arg>
+<arg>isbn=HR</arg>
+<arg>aisle=10012</arg>
+<arg>author=Cheppanu</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.244146" elapsed="0.000162"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2025-05-27T22:06:17.363985" level="INFO">POST Request : url=http://216.10.245.166/Library/Addbook.php 
+ path_url=/Library/Addbook.php 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '74', 'Content-Type': 'application/json'} 
+ body=b'{"name": "Na Karma", "isbn": "HR", "aisle": "10012", "author": "Cheppanu"}' 
+ </msg>
+<msg time="2025-05-27T22:06:17.364086" level="INFO">POST Response : url=http://216.10.245.166/Library/Addbook.php 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 27 May 2025 16:36:17 GMT', 'Server': 'Apache', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Max-Age': '3600', 'Access-Control-Allow-Headers': 'Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With', 'Keep-Alive': 'timeout=5, max=100', 'Connection': 'Keep-Alive', 'Transfer-Encoding': 'chunked', 'Content-Type': 'application/json;charset=UTF-8'} 
+ body={"Msg":"successfully added","ID":"HR10012"} 
+ </msg>
+<msg time="2025-05-27T22:06:17.364226" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${base_url}/Library/Addbook.php</arg>
+<arg>json=${req_body}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.244380" elapsed="0.119872"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-05-27T22:06:17.365119" level="INFO">{'Msg': 'successfully added', 'ID': 'HR10012'}</msg>
+<arg>${response.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.364492" elapsed="0.000671"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<msg time="2025-05-27T22:06:17.365751" level="INFO">False</msg>
+<arg>${response.json()}</arg>
+<arg>ID</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.365308" elapsed="0.000482"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2025-05-27T22:06:17.366373" level="INFO">${book_id} = HR10012</msg>
+<var>${book_id}</var>
+<arg>${response.json()}</arg>
+<arg>ID</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.365933" elapsed="0.000463"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-05-27T22:06:17.366624" level="INFO">HR10012</msg>
+<arg>${book_id}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.366523" elapsed="0.000133"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-05-27T22:06:17.367100" level="INFO">successfully added</msg>
+<arg>${response.json()}[Msg]</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.366764" elapsed="0.000370"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>successfully added</arg>
+<arg>${response.json()}[Msg]</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.367244" elapsed="0.000381"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-05-27T22:06:17.367735" elapsed="0.000167"/>
+</kw>
+<status status="PASS" start="2025-05-27T22:06:17.243994" elapsed="0.124051"/>
+</test>
+<status status="PASS" start="2025-05-27T22:06:17.173070" elapsed="0.195304"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="2" fail="0" skip="0" id="s1" name="testDemo1">testDemo1</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

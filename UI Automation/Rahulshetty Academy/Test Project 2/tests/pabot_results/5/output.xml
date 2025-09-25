@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.9.2 on darwin)" generated="2024-12-01T19:30:30.432822" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/harsha/PycharmProjects/RobotFramework/tests">
+<suite id="s1-s1" name="testDemo12" source="/Users/harsha/PycharmProjects/RobotFramework/tests/testDemo12.robot">
+<test id="s1-s1-t1" name="Login To Rahulshetty Page And Verify" line="25">
+<kw name="Open chrome browser">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:30.598999" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-12-01T19:30:30.598873" elapsed="4.727425"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2024-12-01T19:30:35.343381" elapsed="0.368145"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:30.598245" elapsed="5.113777"/>
+</kw>
+<kw name="Go to rahulshetty page and login">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:35.721816" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>https://rahulshettyacademy.com/loginpagePractise/</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-12-01T19:30:35.721474" elapsed="1.036903"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:36.775522" level="INFO">Typing text 'rahulshettyacademy' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>rahulshettyacademy</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:36.771170" elapsed="0.491442"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:37.263967" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2024-12-01T19:30:37.372935" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>learning</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.263321" elapsed="0.241093"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:37.506423" level="INFO">Clicking button 'id:signInBtn'.</msg>
+<arg>id:signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.505350" elapsed="0.137148"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-12-01T19:30:42.866446" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.644061" elapsed="5.340665"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:43.082326" level="INFO">Page title is 'ProtoCommerce'.</msg>
+<arg>ProtoCommerce</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2024-12-01T19:30:42.996784" elapsed="0.085837"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:35.719369" elapsed="7.364288"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:30.597869" elapsed="12.487953"/>
+</test>
+<test id="s1-s1-t2" name="Add Items To Cart" line="29">
+<kw name="Add Items To The Cart And Verify" owner="ShopPage">
+<msg time="2024-12-01T19:30:43.220173" level="INFO">Clicking button 'xpath:(//*[@class='card-footer'])[1]/button'.</msg>
+<msg time="2024-12-01T19:30:43.940629" level="INFO">Clicking button 'xpath:(//*[@class='card-footer'])[3]/button'.</msg>
+<msg time="2024-12-01T19:30:44.010697" level="INFO">Clicking button 'xpath:(//*[@class='card-footer'])[4]/button'.</msg>
+<msg time="2024-12-01T19:30:44.054801" level="INFO">Clicking link 'css:li.active a'.</msg>
+<arg>${required_items}</arg>
+<status status="PASS" start="2024-12-01T19:30:43.146575" elapsed="0.996151"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-12-01T19:30:49.150451" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-12-01T19:30:44.144117" elapsed="5.009013"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:43.139126" elapsed="6.019866"/>
+</test>
+<doc>Customized Keywords using python</doc>
+<status status="PASS" start="2024-12-01T19:30:30.449350" elapsed="18.712355"/>
+</suite>
+<status status="PASS" start="2024-12-01T19:30:30.440252" elapsed="18.722555"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="2" fail="0" skip="0" id="s1" name="Tests">Tests</stat>
+<stat pass="2" fail="0" skip="0" id="s1-s1" name="testDemo12">Tests.testDemo12</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

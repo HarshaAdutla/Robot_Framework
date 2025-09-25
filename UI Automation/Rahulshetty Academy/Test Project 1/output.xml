@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.1.1 (Python 3.9.2 on darwin)" generated="2025-05-27T18:09:54.788780" rpa="false" schemaversion="5">
+<suite id="s1" name="RobotFramework" source="/Users/harsha/IdeaProjects/RobotFramework">
+<suite id="s1-s1" name="Tests" source="/Users/harsha/IdeaProjects/RobotFramework/tests">
+<suite id="s1-s1-s1" name="testFile1" source="/Users/harsha/IdeaProjects/RobotFramework/tests/testFile1.robot">
+<test id="s1-s1-s1-t1" name="Verify Successful Functionality" line="18">
+<kw name="Open browser and go to rahulshetty page" owner="resource">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-05-27T18:09:54.901117" level="INFO">Opening browser 'chrome' to base url 'https://rahulshettyacademy.com/loginpagePractise/'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>${Chrome_Driver_Path}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-05-27T18:09:54.900973" elapsed="4.451016"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-05-27T18:09:59.355784" elapsed="0.339297"/>
+</kw>
+<status status="PASS" start="2025-05-27T18:09:54.900446" elapsed="4.795849"/>
+</kw>
+<kw name="Successful login" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-05-27T18:09:59.699014" level="INFO">Typing text 'rahulshettyacademy' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${Username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-05-27T18:09:59.698421" elapsed="0.141755"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2025-05-27T18:09:59.840531" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2025-05-27T18:09:59.867867" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${Valid_password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-05-27T18:09:59.840350" elapsed="0.067150"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-05-27T18:09:59.907828" level="INFO">Clicking button 'signInBtn'.</msg>
+<arg>signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-05-27T18:09:59.907645" elapsed="0.039022"/>
+</kw>
+<kw name="Wait until element is located in the page" owner="resource">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-05-27T18:09:59.947046" elapsed="2.344084"/>
+</kw>
+<arg>${Home_Page}</arg>
+<status status="PASS" start="2025-05-27T18:09:59.946833" elapsed="2.344402"/>
+</kw>
+<arg>${User_name}</arg>
+<arg>${Valid_Password}</arg>
+<status status="PASS" start="2025-05-27T18:09:59.697147" elapsed="2.594134"/>
+</kw>
+<status status="PASS" start="2025-05-27T18:09:54.900049" elapsed="7.391458"/>
+</test>
+<doc>Verifying the Radio buttons and Dropdowns and alerts too</doc>
+<status status="PASS" start="2025-05-27T18:09:54.801427" elapsed="7.490677"/>
+</suite>
+<status status="PASS" start="2025-05-27T18:09:54.800914" elapsed="7.491674"/>
+</suite>
+<status status="PASS" start="2025-05-27T18:09:54.790235" elapsed="7.502601"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="RobotFramework">RobotFramework</stat>
+<stat pass="1" fail="0" skip="0" id="s1-s1" name="Tests">RobotFramework.Tests</stat>
+<stat pass="1" fail="0" skip="0" id="s1-s1-s1" name="testFile1">RobotFramework.Tests.testFile1</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

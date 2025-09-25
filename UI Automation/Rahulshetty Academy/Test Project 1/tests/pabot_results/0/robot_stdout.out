@@ -1,0 +1,33 @@
+==============================================================================
+testFile1 :: Verifying the Radio buttons and Dropdowns and alerts too         
+==============================================================================
+Verify Successful Functionality                                       | PASS |
+------------------------------------------------------------------------------
+Verify Unsuccessful Functionality                                       
+  Traceback (most recent call last):
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/IdeaProjects/RobotFramework/tests/testFile1.robot:22
+    T:  Verify Unsuccessful Functionality    
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/IdeaProjects/RobotFramework/tests/testFile1.robot:24
+      Unsuccessful login    ${User_name}    ${Invalid_Password}
+      |  ${User_name} = rahulshettyacademy (str)
+      |  ${Invalid_Password} = 123456 (str)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/IdeaProjects/RobotFramework/POM/LandingPage.robot:24
+      Wait until element is located in the page    ${Error_Message}
+      |  ${Error_Message} = css:.alert_danger (str)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/IdeaProjects/RobotFramework/Resources/resource.robot:31
+      Wait Until Element Is Visible    ${page_locator}
+      |  ${page_locator} = css:.alert_danger (str)
+______________________________________________________________________________
+| FAIL |
+Element 'css:.alert_danger' not visible after 5 seconds.
+------------------------------------------------------------------------------
+Verify all the items in the shop home page                            | PASS |
+------------------------------------------------------------------------------
+testFile1 :: Verifying the Radio buttons and Dropdowns and alerts too | FAIL |
+3 tests, 2 passed, 1 failed
+==============================================================================
+Output:  /Users/harsha/IdeaProjects/RobotFramework/tests/pabot_results/0/output.xml

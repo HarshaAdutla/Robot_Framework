@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.9.2 on darwin)" generated="2024-12-01T19:30:30.436076" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/harsha/PycharmProjects/RobotFramework/tests">
+<suite id="s1-s1" name="testDemo1" source="/Users/harsha/PycharmProjects/RobotFramework/tests/testDemo1.robot">
+<test id="s1-s1-t1" name="Validate Unsuccessful Login" line="14">
+<kw name="Open the login page of rahulshetty practice page with url">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:30.567372" level="INFO">Opening browser 'chrome' to base url 'https://rahulshettyacademy.com/loginpagePractise/'.</msg>
+<arg>https://rahulshettyacademy.com/loginpagePractise/</arg>
+<arg>chrome</arg>
+<arg>${CHROME_DRIVER_PATH}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2024-12-01T19:30:30.567215" elapsed="6.189660"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2024-12-01T19:30:36.760739" elapsed="0.383142"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:30.566725" elapsed="6.577482"/>
+</kw>
+<kw name="Fill the login form">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:37.146345" level="INFO">Typing text 'rahulshettyacademy' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>rahulshettyacademy</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.145247" elapsed="0.252424"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:37.411318" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2024-12-01T19:30:37.502107" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>1234567</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.409161" elapsed="0.170778"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:37.586698" level="INFO">Clicking button 'signInBtn'.</msg>
+<arg>signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.585357" elapsed="0.138971"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:37.144801" elapsed="0.580063"/>
+</kw>
+<kw name="Wait for the error message to display">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:.alert-danger</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.725919" elapsed="2.078738"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:37.725385" elapsed="2.079862"/>
+</kw>
+<kw name="Verify the error message">
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:39.809076" level="INFO">Verifying element 'css:.alert-danger' contains exact text 'Incorrect username/password.'.</msg>
+<arg>css:.alert-danger</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2024-12-01T19:30:39.808770" elapsed="0.013962"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:39.808131" elapsed="0.014695"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2024-12-01T19:30:39.823062" elapsed="0.671548"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:30.566437" elapsed="9.929625"/>
+</test>
+<doc>To validate the login form</doc>
+<status status="PASS" start="2024-12-01T19:30:30.448769" elapsed="10.048999"/>
+</suite>
+<status status="PASS" start="2024-12-01T19:30:30.439570" elapsed="10.063771"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="Tests">Tests</stat>
+<stat pass="1" fail="0" skip="0" id="s1-s1" name="testDemo1">Tests.testDemo1</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

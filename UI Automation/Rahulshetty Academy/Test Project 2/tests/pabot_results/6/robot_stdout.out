@@ -1,0 +1,33 @@
+==============================================================================
+Tests                                                                         
+==============================================================================
+Tests.testDemo13 :: Customized Keywords using python                          
+==============================================================================
+Login To Rahulshetty Page And Verify                                  | PASS |
+------------------------------------------------------------------------------
+Add Items To Cart                                                     | PASS |
+------------------------------------------------------------------------------
+Select Country Name                                                     
+  Traceback (most recent call last):
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo13.robot:32
+    T:  Select Country Name    
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo13.robot:33
+      Enter Country Details    ${countryName}
+      |  ${countryName} = Ind (str)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo13.robot:53
+      Input Text    id:country    ${countryName}
+      |  ${countryName} = Ind (str)
+______________________________________________________________________________
+| FAIL |
+Element with locator 'id:country' not found.
+------------------------------------------------------------------------------
+Tests.testDemo13 :: Customized Keywords using python                  | FAIL |
+3 tests, 2 passed, 1 failed
+==============================================================================
+Tests                                                                 | FAIL |
+3 tests, 2 passed, 1 failed
+==============================================================================
+Output:  /Users/harsha/PycharmProjects/RobotFramework/tests/pabot_results/6/output.xml

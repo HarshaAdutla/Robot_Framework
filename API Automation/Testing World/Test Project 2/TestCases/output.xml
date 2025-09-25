@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.9.2 on darwin)" generated="2025-06-14T23:34:52.558613" rpa="false" schemaversion="5">
+<suite id="s1" name="TC10 ReadJson" source="/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC10_ReadJson.robot">
+<test id="s1-t1" name="Create New User Using Json" line="24">
+<kw name="Fetch Request Content" owner="resource2">
+<kw name="Read Json Content With Python" owner="ReadJsonContent">
+<msg time="2025-06-14T23:34:52.710152" level="INFO">${json_body} = {'first_name': 'Thelidhu', 'middle_name': 'Bro', 'last_name': 'Neekendhuku', 'date_of_birth': 'Gurthuledhu'}</msg>
+<var>${json_body}</var>
+<status status="PASS" start="2025-06-14T23:34:52.710019" elapsed="0.000148"/>
+</kw>
+<return>
+<value>${json_body}</value>
+<status status="PASS" start="2025-06-14T23:34:52.710196" elapsed="0.000020"/>
+</return>
+<msg time="2025-06-14T23:34:52.710281" level="INFO">${json_content} = {'first_name': 'Thelidhu', 'middle_name': 'Bro', 'last_name': 'Neekendhuku', 'date_of_birth': 'Gurthuledhu'}</msg>
+<var>${json_content}</var>
+<status status="PASS" start="2025-06-14T23:34:52.709712" elapsed="0.000579"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-06-14T23:34:52.710501" level="INFO">&amp;{header} = { Content-Type=application/json }</msg>
+<var>&amp;{header}</var>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-06-14T23:34:52.710376" elapsed="0.000137"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-14T23:34:52.710662" level="INFO">{'first_name': 'Thelidhu', 'middle_name': 'Bro', 'last_name': 'Neekendhuku', 'date_of_birth': 'Gurthuledhu'}</msg>
+<arg>${json_content}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-14T23:34:52.710591" elapsed="0.000092"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-06-14T23:34:52.710820" level="INFO">Creating Session using : alias=PostAPI, url=https://www.thetestingworldapi.com/, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>PostAPI</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-06-14T23:34:52.710752" elapsed="0.000159"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-06-14T23:34:53.091089" level="INFO">POST Request : url=https://www.thetestingworldapi.com/api/studentsDetails/ 
+ path_url=/api/studentsDetails/ 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '83'} 
+ body=first_name=Thelidhu&amp;middle_name=Bro&amp;last_name=Neekendhuku&amp;date_of_birth=Gurthuledhu 
+ </msg>
+<msg time="2025-06-14T23:34:53.091543" level="INFO">POST Response : url=https://www.thetestingworldapi.com/api/studentsDetails/ 
+ status=400, reason=Bad Request 
+ headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'Content-Type': 'application/json; charset=utf-8', 'Expires': '-1', 'Server': 'Microsoft-IIS/10.0', 'X-AspNet-Version': '4.0.30319', 'X-Powered-By': 'ASP.NET', 'X-Powered-By-Plesk': 'PleskWin', 'Date': 'Sat, 14 Jun 2025 18:04:53 GMT', 'Content-Length': '96'} 
+ body={"Message":"The request is invalid.","ModelState":{"studentsDetail":["An error has occurred."]}} 
+ </msg>
+<msg time="2025-06-14T23:34:53.091934" level="INFO">/Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/urllib3/connectionpool.py:1095: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.thetestingworldapi.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-06-14T23:34:53.092459" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/</msg>
+<var>${response}</var>
+<arg>PostAPI</arg>
+<arg>${post_url}</arg>
+<arg>data=${json_content}</arg>
+<arg>headers=${header}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-06-14T23:34:52.710993" elapsed="0.386168">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/</status>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>${response.content}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-06-14T23:34:53.098042" elapsed="0.000077"/>
+</kw>
+<status status="FAIL" start="2025-06-14T23:34:52.709380" elapsed="0.389250">HTTPError: 400 Client Error: Bad Request for url: https://www.thetestingworldapi.com/api/studentsDetails/</status>
+</test>
+<doc>Read Json Content Using Python</doc>
+<status status="FAIL" start="2025-06-14T23:34:52.559512" elapsed="0.540110"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="0" fail="1" skip="0" id="s1" name="TC10 ReadJson">TC10 ReadJson</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-06-14T23:34:52.626153" level="ERROR">Error in file '/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases/TC10_ReadJson.robot' on line 13: Importing library 'RobotFramework' failed: ModuleNotFoundError: No module named 'RobotFramework'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.9/bin
+  /Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases
+  /Users/harsha/PycharmProjects
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python39.zip
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages</msg>
+<msg time="2025-06-14T23:34:52.707956" level="ERROR">Error in file '/Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/resources/resource2.robot' on line 3: Importing library 'RobotFramework' failed: ModuleNotFoundError: No module named 'RobotFramework'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.9/bin
+  /Users/harsha/IdeaProjects/RobotFramework/API Automation/Testing World/Test Project 2/TestCases
+  /Users/harsha/PycharmProjects
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python39.zip
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages</msg>
+</errors>
+</robot>

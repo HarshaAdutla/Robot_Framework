@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.9.2 on darwin)" generated="2024-12-01T19:30:30.467375" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/harsha/PycharmProjects/RobotFramework/tests">
+<suite id="s1-s1" name="testDemo10" source="/Users/harsha/PycharmProjects/RobotFramework/tests/testDemo10.robot">
+<test id="s1-s1-t1" name="Invalid Username" line="19">
+<kw name="Verify Login Functionality">
+<kw name="Open Rahulshetty web page">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:30.617447" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-12-01T19:30:30.617327" elapsed="4.708653"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:35.346694" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-12-01T19:30:35.336035" elapsed="1.172250"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:36.740015" level="INFO">Page title is 'LoginPage Practise | Rahul Shetty Academy'.</msg>
+<arg>LoginPage Practise | Rahul Shetty Academy</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2024-12-01T19:30:36.518859" elapsed="0.223497"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:30.616781" elapsed="6.127715"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2024-12-01T19:30:36.745687" elapsed="0.610564"/>
+</kw>
+<kw name="Enter the details">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:37.390867" level="INFO">Typing text 'abcde' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.383474" elapsed="0.372567"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:37.760077" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2024-12-01T19:30:37.795855" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.757400" elapsed="0.081542"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:37.841561" level="INFO">Clicking button 'id:signInBtn'.</msg>
+<arg>id:signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.840256" elapsed="0.110517"/>
+</kw>
+<arg>${User_name}</arg>
+<arg>${Valid_Password}</arg>
+<status status="PASS" start="2024-12-01T19:30:37.370885" elapsed="0.581243"/>
+</kw>
+<kw name="Wait for the error message">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:.alert-danger</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-12-01T19:30:37.953623" elapsed="2.498309"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:40.496447" level="INFO">${Error_Message} = Incorrect username/password.</msg>
+<var>${Error_Message}</var>
+<arg>css:.alert-danger</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:40.458519" elapsed="0.038096"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-12-01T19:30:40.497541" level="INFO">Incorrect username/password.</msg>
+<arg>${Error_Message}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-12-01T19:30:40.497092" elapsed="0.000506"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2024-12-01T19:30:40.503586" level="INFO">${Error_Message} = Incorrect username/password.</msg>
+<arg>${Error_Message}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2024-12-01T19:30:40.499572" elapsed="0.004071"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:37.952721" elapsed="2.551260"/>
+</kw>
+<kw name="Check the error message">
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:40.505554" level="INFO">Verifying element 'css:.alert-danger' contains exact text 'Incorrect username/password.'.</msg>
+<arg>css:.alert-danger</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2024-12-01T19:30:40.505151" elapsed="0.021102"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:40.504436" elapsed="0.022001"/>
+</kw>
+<arg>abcde</arg>
+<arg>learning</arg>
+<status status="PASS" start="2024-12-01T19:30:30.616481" elapsed="9.910025"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:30.616160" elapsed="9.911857"/>
+</test>
+<test id="s1-s1-t2" name="Invalid Password" line="20">
+<kw name="Verify Login Functionality">
+<kw name="Open Rahulshetty web page">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:40.542090" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-12-01T19:30:40.541187" elapsed="3.247074"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:43.804801" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-12-01T19:30:43.800228" elapsed="0.893574"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:44.882890" level="INFO">Page title is 'LoginPage Practise | Rahul Shetty Academy'.</msg>
+<arg>LoginPage Practise | Rahul Shetty Academy</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2024-12-01T19:30:44.694480" elapsed="0.188555"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:40.540332" elapsed="4.344034"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2024-12-01T19:30:44.884564" elapsed="0.075531"/>
+</kw>
+<kw name="Enter the details">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:44.963487" level="INFO">Typing text 'rahulshetty' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:44.963203" elapsed="0.249352"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:45.216736" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2024-12-01T19:30:45.266721" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:45.213213" elapsed="0.176341"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:45.393004" level="INFO">Clicking button 'id:signInBtn'.</msg>
+<arg>id:signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:45.390123" elapsed="0.103485"/>
+</kw>
+<arg>${User_name}</arg>
+<arg>${Valid_Password}</arg>
+<status status="PASS" start="2024-12-01T19:30:44.961396" elapsed="0.532535"/>
+</kw>
+<kw name="Wait for the error message">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:.alert-danger</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-12-01T19:30:45.495573" elapsed="2.217799"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:47.752228" level="INFO">${Error_Message} = Incorrect username/password.</msg>
+<var>${Error_Message}</var>
+<arg>css:.alert-danger</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:47.719398" elapsed="0.032963"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-12-01T19:30:47.755219" level="INFO">Incorrect username/password.</msg>
+<arg>${Error_Message}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-12-01T19:30:47.752885" elapsed="0.007489"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2024-12-01T19:30:47.768420" level="INFO">${Error_Message} = Incorrect username/password.</msg>
+<arg>${Error_Message}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2024-12-01T19:30:47.762435" elapsed="0.006151"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:45.494788" elapsed="2.274048"/>
+</kw>
+<kw name="Check the error message">
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:47.769683" level="INFO">Verifying element 'css:.alert-danger' contains exact text 'Incorrect username/password.'.</msg>
+<arg>css:.alert-danger</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2024-12-01T19:30:47.769506" elapsed="0.023030"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:47.769106" elapsed="0.023927"/>
+</kw>
+<arg>rahulshetty</arg>
+<arg>12345</arg>
+<status status="PASS" start="2024-12-01T19:30:40.539649" elapsed="7.253540"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:40.536766" elapsed="7.257865"/>
+</test>
+<test id="s1-s1-t3" name="Special Characters" line="21">
+<kw name="Verify Login Functionality">
+<kw name="Open Rahulshetty web page">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:47.803953" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-12-01T19:30:47.803821" elapsed="1.556831"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:49.361758" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-12-01T19:30:49.361392" elapsed="0.351033"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:49.813205" level="INFO">Page title is 'LoginPage Practise | Rahul Shetty Academy'.</msg>
+<arg>LoginPage Practise | Rahul Shetty Academy</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2024-12-01T19:30:49.712685" elapsed="0.100904"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:47.803626" elapsed="2.012148"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2024-12-01T19:30:49.816231" elapsed="0.419071"/>
+</kw>
+<kw name="Enter the details">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:50.241191" level="INFO">Typing text '2@h%$' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:50.240283" elapsed="0.380894"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:50.624296" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2024-12-01T19:30:50.812818" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:50.623505" elapsed="0.404758"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:51.034499" level="INFO">Clicking button 'id:signInBtn'.</msg>
+<arg>id:signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:51.030403" elapsed="0.107780"/>
+</kw>
+<arg>${User_name}</arg>
+<arg>${Valid_Password}</arg>
+<status status="PASS" start="2024-12-01T19:30:50.237923" elapsed="0.901177"/>
+</kw>
+<kw name="Wait for the error message">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:.alert-danger</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-12-01T19:30:51.146109" elapsed="1.981663"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:53.161202" level="INFO">${Error_Message} = Incorrect username/password.</msg>
+<var>${Error_Message}</var>
+<arg>css:.alert-danger</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:53.128965" elapsed="0.032607"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-12-01T19:30:53.166283" level="INFO">Incorrect username/password.</msg>
+<arg>${Error_Message}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-12-01T19:30:53.163446" elapsed="0.002995"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2024-12-01T19:30:53.167262" level="INFO">${Error_Message} = Incorrect username/password.</msg>
+<arg>${Error_Message}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2024-12-01T19:30:53.166618" elapsed="0.000695"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:51.144110" elapsed="2.023305"/>
+</kw>
+<kw name="Check the error message">
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:53.168085" level="INFO">Verifying element 'css:.alert-danger' contains exact text 'Incorrect username/password.'.</msg>
+<arg>css:.alert-danger</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2024-12-01T19:30:53.167828" elapsed="0.012615"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:53.167593" elapsed="0.013083"/>
+</kw>
+<arg>2@h%$</arg>
+<arg>12345</arg>
+<status status="PASS" start="2024-12-01T19:30:47.803302" elapsed="5.377452"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:47.801814" elapsed="5.380332"/>
+</test>
+<test id="s1-s1-t4" name="Add Item To The Cart" line="30">
+<kw name="Verify Login Functionality">
+<msg time="2024-12-01T19:30:53.184429" level="FAIL">Keyword 'Verify Login Functionality' expected 2 arguments, got 1.</msg>
+<arg>Open browser and go to rahulsheety page</arg>
+<status status="FAIL" start="2024-12-01T19:30:53.183587" elapsed="0.000898">Keyword 'Verify Login Functionality' expected 2 arguments, got 1.</status>
+</kw>
+<kw name="Verify Login Functionality">
+<msg time="2024-12-01T19:30:53.184812" level="FAIL">Keyword 'Verify Login Functionality' expected 2 arguments, got 3.</msg>
+<arg>Fill the Login details and Form</arg>
+<arg>${User_name}</arg>
+<arg>${Valid_Password}</arg>
+<status status="FAIL" start="2024-12-01T19:30:53.184661" elapsed="0.000178">Keyword 'Verify Login Functionality' expected 2 arguments, got 3.</status>
+</kw>
+<kw name="Verify Login Functionality">
+<kw name="Open Rahulshetty web page">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:53.186072" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-12-01T19:30:53.185923" elapsed="1.626912"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:54.828761" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-12-01T19:30:54.823565" elapsed="0.230174"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:55.059216" level="INFO">Page title is 'LoginPage Practise | Rahul Shetty Academy'.</msg>
+<arg>LoginPage Practise | Rahul Shetty Academy</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2024-12-01T19:30:55.055432" elapsed="0.003878"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:53.185502" elapsed="1.873924"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2024-12-01T19:30:55.059536" elapsed="0.341097"/>
+</kw>
+<kw name="Enter the details">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:55.402034" level="INFO">Typing text 'Choose one item' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:55.401799" elapsed="0.099046"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:55.501288" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2024-12-01T19:30:55.516980" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:55.501067" elapsed="0.035027"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:55.536461" level="INFO">Clicking button 'id:signInBtn'.</msg>
+<arg>id:signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:55.536263" elapsed="0.042907"/>
+</kw>
+<arg>${User_name}</arg>
+<arg>${Valid_Password}</arg>
+<status status="PASS" start="2024-12-01T19:30:55.401231" elapsed="0.178052"/>
+</kw>
+<kw name="Wait for the error message">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:.alert-danger</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-12-01T19:30:55.580167" elapsed="2.161184"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:57.751265" level="INFO">${Error_Message} = Incorrect username/password.</msg>
+<var>${Error_Message}</var>
+<arg>css:.alert-danger</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-12-01T19:30:57.741585" elapsed="0.009719"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-12-01T19:30:57.751649" level="INFO">Incorrect username/password.</msg>
+<arg>${Error_Message}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-12-01T19:30:57.751468" elapsed="0.000213"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2024-12-01T19:30:57.751975" level="INFO">${Error_Message} = Incorrect username/password.</msg>
+<arg>${Error_Message}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2024-12-01T19:30:57.751775" elapsed="0.000472"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:55.579461" elapsed="2.172872"/>
+</kw>
+<kw name="Check the error message">
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2024-12-01T19:30:57.752866" level="INFO">Verifying element 'css:.alert-danger' contains exact text 'Incorrect username/password.'.</msg>
+<arg>css:.alert-danger</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2024-12-01T19:30:57.752725" elapsed="0.006037"/>
+</kw>
+<status status="PASS" start="2024-12-01T19:30:57.752507" elapsed="0.006345"/>
+</kw>
+<arg>Choose one item</arg>
+<arg>Blackberry</arg>
+<status status="PASS" start="2024-12-01T19:30:53.184991" elapsed="4.573903"/>
+</kw>
+<kw name="Verify Login Functionality">
+<msg time="2024-12-01T19:30:57.759158" level="FAIL">Keyword 'Verify Login Functionality' expected 2 arguments, got 1.</msg>
+<arg>Click on Add button</arg>
+<status status="FAIL" start="2024-12-01T19:30:57.759031" elapsed="0.000154">Keyword 'Verify Login Functionality' expected 2 arguments, got 1.</status>
+</kw>
+<kw name="Verify Login Functionality">
+<msg time="2024-12-01T19:30:57.759354" level="FAIL">Keyword 'Verify Login Functionality' expected 2 arguments, got 1.</msg>
+<arg>Check in the cart</arg>
+<status status="FAIL" start="2024-12-01T19:30:57.759294" elapsed="0.000082">Keyword 'Verify Login Functionality' expected 2 arguments, got 1.</status>
+</kw>
+<status status="FAIL" start="2024-12-01T19:30:53.182709" elapsed="4.576823">Several failures occurred:
+
+1) Keyword 'Verify Login Functionality' expected 2 arguments, got 1.
+
+2) Keyword 'Verify Login Functionality' expected 2 arguments, got 3.
+
+3) Keyword 'Verify Login Functionality' expected 2 arguments, got 1.
+
+4) Keyword 'Verify Login Functionality' expected 2 arguments, got 1.</status>
+</test>
+<doc>Running a test template along with other test cases</doc>
+<status status="FAIL" start="2024-12-01T19:30:30.489124" elapsed="27.270964"/>
+</suite>
+<status status="FAIL" start="2024-12-01T19:30:30.471135" elapsed="27.289363"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="3" fail="1" skip="0" id="s1" name="Tests">Tests</stat>
+<stat pass="3" fail="1" skip="0" id="s1-s1" name="testDemo10">Tests.testDemo10</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

@@ -1,0 +1,69 @@
+==============================================================================
+Tests                                                                         
+==============================================================================
+Tests.testDemo8 :: Parameterizing the data to perform multiple tests          
+==============================================================================
+Invalid password                                                        
+  Traceback (most recent call last):
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo8.robot:23
+    T:  Invalid password    
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo8.robot:15
+      Open browser and URL    Firefox
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/resources/resource.robot:31
+      Create Webdriver    ${URL}    ${Browser_Name}    executable_path=Drivers/${Browser_Name}
+      |  ${URL} = https://rahulshettyacademy.com/loginpagePractise/ (str)
+      |  ${Browser_Name} = Firefox (str)
+      |  executable_path=Drivers/${Browser_Name} = executable_path=Drivers/Firefox (str)
+______________________________________________________________________________
+| FAIL |
+Setup failed:
+'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.
+------------------------------------------------------------------------------
+Invalid username                                                        
+  Traceback (most recent call last):
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo8.robot:24
+    T:  Invalid username    
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo8.robot:15
+      Open browser and URL    Firefox
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/resources/resource.robot:31
+      Create Webdriver    ${URL}    ${Browser_Name}    executable_path=Drivers/${Browser_Name}
+      |  ${URL} = https://rahulshettyacademy.com/loginpagePractise/ (str)
+      |  ${Browser_Name} = Firefox (str)
+      |  executable_path=Drivers/${Browser_Name} = executable_path=Drivers/Firefox (str)
+______________________________________________________________________________
+| FAIL |
+Setup failed:
+'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.
+------------------------------------------------------------------------------
+Special characters                                                      
+  Traceback (most recent call last):
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo8.robot:25
+    T:  Special characters    
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/tests/testDemo8.robot:15
+      Open browser and URL    Firefox
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    File  /Users/harsha/PycharmProjects/RobotFramework/resources/resource.robot:31
+      Create Webdriver    ${URL}    ${Browser_Name}    executable_path=Drivers/${Browser_Name}
+      |  ${URL} = https://rahulshettyacademy.com/loginpagePractise/ (str)
+      |  ${Browser_Name} = Firefox (str)
+      |  executable_path=Drivers/${Browser_Name} = executable_path=Drivers/Firefox (str)
+______________________________________________________________________________
+| FAIL |
+Setup failed:
+'https://rahulshettyacademy.com/loginpagePractise/' is not a valid WebDriver name.
+------------------------------------------------------------------------------
+Tests.testDemo8 :: Parameterizing the data to perform multiple tests  | FAIL |
+3 tests, 0 passed, 3 failed
+==============================================================================
+Tests                                                                 | FAIL |
+3 tests, 0 passed, 3 failed
+==============================================================================
+Output:  /Users/harsha/PycharmProjects/RobotFramework/tests/pabot_results/13/output.xml

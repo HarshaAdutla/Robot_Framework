@@ -1,0 +1,14 @@
+==============================================================================
+Tests                                                                         
+==============================================================================
+Tests.testDemo11 :: Here we are extracting items names and comparing them w...
+==============================================================================
+Verify all the items in the shop home page                            | PASS |
+------------------------------------------------------------------------------
+Tests.testDemo11 :: Here we are extracting items names and compari... | PASS |
+1 test, 1 passed, 0 failed
+==============================================================================
+Tests                                                                 | PASS |
+1 test, 1 passed, 0 failed
+==============================================================================
+Output:  /Users/harsha/PycharmProjects/RobotFramework/tests/pabot_results/4/output.xml
